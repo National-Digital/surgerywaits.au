@@ -180,6 +180,28 @@ describe('redirects', () => {
     expect(response.body).toBeNull();
   });
 
+  it('redirects a data file by its own name, in any case', async () => {
+    const files = new Map([['/data-api/hospitals/old.json', '/data-api/hospitals/new.json']]);
+    for (const path of ['/data-api/hospitals/old.json', '/data-api/hospitals/OLD.json']) {
+      const response = await handle(new Request(`https://surgerywaits.au${path}`), env, files);
+      expect(response.status, path).toBe(301);
+      expect(response.headers.get('Location'), path).toBe(
+        'https://surgerywaits.au/data-api/hospitals/new.json',
+      );
+      expect(response.headers.get('Access-Control-Allow-Origin'), path).toBe('*');
+    }
+  });
+
+  it('sends the Markdown twin of a redirected page to the twin of its target', async () => {
+    const response = await handle(
+      new Request('https://surgerywaits.au/old.md'),
+      env,
+      new Map([['/old/', '/new/#part']]),
+    );
+    expect(response.status).toBe(301);
+    expect(response.headers.get('Location')).toBe('https://surgerywaits.au/new.md');
+  });
+
   it('keeps the fragment of a target and the query of the request', async () => {
     const withFragment = new Map([['/old/', '/new/#part']]);
     const response = await handle(

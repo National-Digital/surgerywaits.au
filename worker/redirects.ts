@@ -13,10 +13,11 @@ const unescape = (text: string): string =>
     return UNRESERVED.test(char) ? char : escape;
   });
 
-// The key a request path looks up: lowercase, unreserved escapes decoded, a trailing slash.
+// The key a request path looks up: lowercase, unreserved escapes decoded, a trailing slash on a page.
 function lookupKey(pathname: string): string {
   const path = unescape(pathname).toLowerCase();
-  return path.endsWith('/') ? path : `${path}/`;
+  const isFile = path.startsWith('/data-api/') && path.endsWith('.json');
+  return isFile || path.endsWith('/') ? path : `${path}/`;
 }
 
 // The target comes only from the table, so no request path can name where it leads.
