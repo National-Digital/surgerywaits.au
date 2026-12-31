@@ -7,25 +7,25 @@ summary:
   median: 'In {period}, the median wait at {hospital} for urgency category {number} ({short}) was {figure}.'
   previous: 'In {period}, the category {number} median was {figure}.'
   on_time: 'In {period}, the share of those patients treated within {within} was {figure}.'
-  procedures: 'The number of procedures {hospital} reported for {period} is {total}. The number of those with a published median wait is {published}.'
-  specialties: 'The number of specialties {hospital} reported for {period} is {total}. The number of those with a published median wait is {published}.'
+  procedures: 'The number of procedures {hospital} reported for {period} is {total}. The number with a published median wait is {published}.'
+  specialties: 'The number of specialties {hospital} reported for {period} is {total}. The number with a published median wait is {published}.'
   kinds:
     procedure: procedures
     specialty: specialties
   detail:
-    treated: 'These {kinds} add up to {count} patients in {period}.'
+    treated: 'Published counts for the {kinds} above add up to {count} in {period}.'
     long_none: 'In {period}, none of the {kinds} with a published share had patients waiting more than {days} days.'
     long_some: 'In {period}, the number of {kinds} with patients waiting over {days} days was {count}.'
     long_high: 'The highest such share was {figure}, for {name}.'
     rise: 'The largest rise in median wait was {figure}, for {name}.'
     fall: 'The largest fall in median wait was {figure}, for {name}.'
-    change: 'Compared with {previous}, the median wait was longer for {longer} {kinds}, shorter for {shorter} and the same for {equal}.'
+    change: 'Compared with {previous}, the median wait rose for {longer}, fell for {shorter} and stayed the same for {equal} of these {kinds}.'
   wait:
     only: 'The one published median wait was {figure}, for {name}.'
     same: 'Each published median wait was {figure}.'
     low_one: 'The shortest published median wait was {figure}, for {name}.'
     low_many: 'The shortest published median wait was {figure}, shared by {count} of them.'
-    high_one: 'The longest published median wait was {figure}, for {name}.'
+    high_one: 'The longest was {figure}, for {name}.'
     high_many: 'The longest published median wait was {figure}, shared by {count} of them.'
   earlier: 'The number of {kinds} with only earlier figures is {count}.'
 crumb_hospitals: Hospitals

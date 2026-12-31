@@ -25,7 +25,7 @@ summary:
     low_many: 'The shortest published median wait was {figure}, at {count} hospitals.'
     high_one: 'The longest published median wait was {figure}, at {name}.'
     high_many: 'The longest published median wait was {figure}, at {count} hospitals.'
-  volume: 'In {period}, the published counts of patients treated in this category add up to {count}.'
+  volume: 'In {period}, the published counts for this category add up to {count}.'
   withheld: 'The number of hospitals in the table with no published share for {period} is {count}.'
 crumb_urgency: Urgency categories
 category_label: 'Category {number}, {short}'

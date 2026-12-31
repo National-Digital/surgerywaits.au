@@ -41,7 +41,7 @@ describe('rangeSentences', () => {
     ];
     expect(rangeSentences(items, days, text)).toEqual([
       'The shortest published median wait was 2 days, shared by 2 of them.',
-      'The longest published median wait was 30 days, for C.',
+      'The longest was 30 days, for C.',
     ]);
   });
 });
@@ -53,7 +53,7 @@ describe('page summaries on the fixture dist', () => {
     const published = current.filter((s) => s.measures.median_wait?.figure.state === 'published');
     expect(hospitalSurgerySummary(data, KINDS.procedure)[0]).toBe(
       `The number of procedures Wollongong Hospital reported for 2025–26 is ${String(current.length)}. ` +
-        `The number of those with a published median wait is ${String(published.length)}.`,
+        `The number with a published median wait is ${String(published.length)}.`,
     );
   });
 

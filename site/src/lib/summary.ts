@@ -13,6 +13,7 @@ import {
   formatMeasure,
   formatPeriod,
   formatPeriodStartingIn,
+  formatSurgeries,
 } from './format';
 import type { Figure, Role, TrendPoint } from './format';
 import type { HospitalData, Tile } from './hospital-page';
@@ -88,7 +89,7 @@ function detailSentences(
   const volumes = rows.flatMap((row) => published(row.name, row.volume));
   if (volumes.length > 0) {
     const total = volumes.reduce((sum, item) => sum + item.value, 0);
-    paragraphs.push(fill(text.treated, { period, kinds, count: formatCount(total) }));
+    paragraphs.push(fill(text.treated, { period, kinds, count: formatSurgeries(total) }));
   }
   const long = rows.flatMap((row) => published(row.name, row.long));
   const waiting = long.filter((item) => item.value > 0).sort((a, b) => b.value - a.value);
@@ -381,7 +382,7 @@ export function urgencyStateSummary(
     }),
     ...rangeSentences(shares, share, t.share),
     ...rangeSentences(figures('median_wait'), days, t.wait),
-    ...(volumes.length > 0 ? [fill(t.volume, { period, count: formatCount(treated) })] : []),
+    ...(volumes.length > 0 ? [fill(t.volume, { period, count: formatSurgeries(treated) })] : []),
     fill(t.withheld, { period, count: formatCount(rows.length - shares.length) }),
   ];
 }

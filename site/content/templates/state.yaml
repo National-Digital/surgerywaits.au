@@ -16,13 +16,13 @@ summary:
     procedure: procedures
     specialty: specialties
   detail:
-    treated: 'These {kinds} add up to {count} patients in {period}.'
+    treated: 'Published counts for the {kinds} above add up to {count} in {period}.'
     long_none: 'In {period}, none of the {kinds} with a published share had patients waiting more than {days} days.'
     long_some: 'In {period}, the number of {kinds} with patients waiting over {days} days was {count}.'
     long_high: 'The highest such share was {figure}, for {name}.'
     rise: 'The largest rise in median wait was {figure}, for {name}.'
     fall: 'The largest fall in median wait was {figure}, for {name}.'
-    change: 'Compared with {previous}, the median wait was longer for {longer} {kinds}, shorter for {shorter} and the same for {equal}.'
+    change: 'Compared with {previous}, the median wait rose for {longer}, fell for {shorter} and stayed the same for {equal} of these {kinds}.'
   wait:
     only: 'The one published median wait was {figure}, for {name}.'
     same: 'Each published median wait was {figure}.'
