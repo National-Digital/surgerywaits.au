@@ -48,25 +48,22 @@ describe('the redirects file', () => {
   });
 
   it('sends the earlier Tweed hospital page and each of its pairs to the current slug', () => {
-    const tweed = list.filter((r) => r.from.startsWith('/hospital/tweed-valley-hospital/'));
+    const tweed = list.filter((r) => r.from.startsWith('/hospital/the-tweed-hospital/'));
     expect(tweed.length).toBeGreaterThan(1);
-    expect(tweed.every((r) => r.to.startsWith('/hospital/the-tweed-hospital/'))).toBe(true);
-    expect(tweed.some((r) => r.from === '/hospital/tweed-valley-hospital/')).toBe(true);
+    expect(tweed.every((r) => r.to.startsWith('/hospital/tweed-valley-hospital/'))).toBe(true);
+    expect(tweed.some((r) => r.from === '/hospital/the-tweed-hospital/')).toBe(true);
   });
 
   // The earlier site served 88 pair pages under this hospital; the list is those addresses.
+  // An address with no redirect is a built page, which the Built pages tests check.
   it('redirects each earlier Tweed Valley pair address to the current hospital', () => {
     const targets = new Map(list.map((r) => [r.from, r.to]));
     expect(pairs).toHaveLength(88);
-    const missing = pairs.filter(
-      (slug) => !targets.has(`/hospital/tweed-valley-hospital/${slug}/`),
-    );
-    expect(missing).toEqual([]);
-    const stray = pairs.filter(
-      (slug) =>
-        targets.get(`/hospital/tweed-valley-hospital/${slug}/`) !==
-        `/hospital/the-tweed-hospital/${slug}/`,
-    );
+    const stray = pairs.filter((slug) => {
+      const to = targets.get(`/hospital/tweed-valley-hospital/${slug}/`);
+      return to !== undefined && to !== '/hospital/tweed-valley-hospital/';
+    });
     expect(stray).toEqual([]);
+    expect(targets.has('/hospital/tweed-valley-hospital/')).toBe(false);
   });
 });

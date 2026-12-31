@@ -1,360 +1,392 @@
 {
   "redirects": [
     {
-      "from": "/hospital/tweed-valley-hospital/",
-      "to": "/hospital/the-tweed-hospital/"
+      "from": "/hospital/north-canberra-hospital-previously-known-as-calvary-public-hospital-bruce/",
+      "to": "/hospital/north-canberra-hospital/"
     },
     {
-      "from": "/hospital/tweed-valley-hospital/acl-reconstruction/",
-      "to": "/hospital/the-tweed-hospital/acl-reconstruction/"
+      "from": "/hospital/the-tweed-hospital/",
+      "to": "/hospital/tweed-valley-hospital/"
     },
     {
-      "from": "/hospital/tweed-valley-hospital/acromioplasty-arthroscopy-shoulder-sub-acromial-decompression/",
-      "to": "/hospital/the-tweed-hospital/acromioplasty-arthroscopy-shoulder-sub-acromial-decompression/"
+      "from": "/hospital/the-tweed-hospital/acl-reconstruction/",
+      "to": "/hospital/tweed-valley-hospital/acl-reconstruction/"
     },
     {
-      "from": "/hospital/tweed-valley-hospital/adenoidectomy/",
-      "to": "/hospital/the-tweed-hospital/adenoidectomy/"
+      "from": "/hospital/the-tweed-hospital/acromioplasty-arthroscopy-shoulder-sub-acromial-decompression/",
+      "to": "/hospital/tweed-valley-hospital/acromioplasty-arthroscopy-shoulder-sub-acromial-decompression/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/adenoidectomy/",
+      "to": "/hospital/tweed-valley-hospital/adenoidectomy/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/amputation-of-limb/",
+      "to": "/hospital/tweed-valley-hospital/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/anal-fissure-repair-of/",
+      "to": "/hospital/tweed-valley-hospital/anal-fissure-repair-of/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/arthrodesis/",
+      "to": "/hospital/tweed-valley-hospital/arthrodesis/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/arthroscopy/",
+      "to": "/hospital/tweed-valley-hospital/arthroscopy/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/axillary-node-dissection/",
+      "to": "/hospital/tweed-valley-hospital/axillary-node-dissection/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/bartholins-abscess-drainage/",
+      "to": "/hospital/tweed-valley-hospital/bartholins-abscess-drainage/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/breast-lump-removal/",
+      "to": "/hospital/tweed-valley-hospital/breast-lump-removal/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/breast-prosthesis-removal-of/",
+      "to": "/hospital/tweed-valley-hospital/breast-prosthesis-removal-of/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/breast-reconstruction/",
+      "to": "/hospital/tweed-valley-hospital/breast-reconstruction/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/breast-reduction/",
+      "to": "/hospital/tweed-valley-hospital/breast-reduction/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/bunion-surgery/",
+      "to": "/hospital/tweed-valley-hospital/bunion-surgery/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/carpal-tunnel-surgery/",
+      "to": "/hospital/tweed-valley-hospital/carpal-tunnel-surgery/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/circumcision/",
+      "to": "/hospital/tweed-valley-hospital/circumcision/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/colectomy-anterior-resection-large-bowel-resection/",
+      "to": "/hospital/tweed-valley-hospital/colectomy-anterior-resection-large-bowel-resection/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/cone-biopsy/",
+      "to": "/hospital/tweed-valley-hospital/cone-biopsy/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/curettage-and-evacuation-of-uterus/",
+      "to": "/hospital/tweed-valley-hospital/curettage-and-evacuation-of-uterus/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/cystectomy/",
+      "to": "/hospital/tweed-valley-hospital/cystectomy/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/cystoscopy/",
+      "to": "/hospital/tweed-valley-hospital/cystoscopy/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/dialysis-access-surgery/",
+      "to": "/hospital/tweed-valley-hospital/dialysis-access-surgery/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/dilatation-and-curettage/",
+      "to": "/hospital/tweed-valley-hospital/dilatation-and-curettage/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/discectomy/",
+      "to": "/hospital/tweed-valley-hospital/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/dupuytrens-contracture-surgery/",
+      "to": "/hospital/tweed-valley-hospital/dupuytrens-contracture-surgery/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/eardrum-repair/",
+      "to": "/hospital/tweed-valley-hospital/eardrum-repair/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/endometrial-ablation/",
+      "to": "/hospital/tweed-valley-hospital/endometrial-ablation/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/epididymal-cyst-removal-of/",
+      "to": "/hospital/tweed-valley-hospital/epididymal-cyst-removal-of/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/examination-of-eye-under-anaesthesia/",
+      "to": "/hospital/tweed-valley-hospital/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/exostosis-excision-of/",
+      "to": "/hospital/tweed-valley-hospital/exostosis-excision-of/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/female-sterilisation/",
+      "to": "/hospital/tweed-valley-hospital/female-sterilisation/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/fracture-non-union-treatment-of/",
+      "to": "/hospital/tweed-valley-hospital/fracture-non-union-treatment-of/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/functional-endoscopic-sinus-surgery/",
+      "to": "/hospital/tweed-valley-hospital/functional-endoscopic-sinus-surgery/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/fundoplication/",
+      "to": "/hospital/tweed-valley-hospital/fundoplication/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/gallbladder-removal/",
+      "to": "/hospital/tweed-valley-hospital/gallbladder-removal/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/ganglion-excision-of/",
+      "to": "/hospital/tweed-valley-hospital/ganglion-excision-of/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/grommets/",
+      "to": "/hospital/tweed-valley-hospital/grommets/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/haemorrhoid-surgery/",
+      "to": "/hospital/tweed-valley-hospital/haemorrhoid-surgery/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/hernia-repair/",
+      "to": "/hospital/tweed-valley-hospital/hernia-repair/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/hip-replacement/",
+      "to": "/hospital/tweed-valley-hospital/hip-replacement/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/hydrocele-repair-of/",
+      "to": "/hospital/tweed-valley-hospital/hydrocele-repair-of/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/hysterectomy/",
+      "to": "/hospital/tweed-valley-hospital/hysterectomy/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/inguinal-hernia-repair/",
+      "to": "/hospital/tweed-valley-hospital/inguinal-hernia-repair/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/knee-replacement/",
+      "to": "/hospital/tweed-valley-hospital/knee-replacement/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/laparoscopy/",
+      "to": "/hospital/tweed-valley-hospital/laparoscopy/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/lingual-or-maxillary-frenulum-surgery/",
+      "to": "/hospital/tweed-valley-hospital/lingual-or-maxillary-frenulum-surgery/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/lithotripsy/",
+      "to": "/hospital/tweed-valley-hospital/lithotripsy/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/lletz-procedure/",
+      "to": "/hospital/tweed-valley-hospital/lletz-procedure/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/lobectomy-wedge-resection-pneumonectomy/",
+      "to": "/hospital/tweed-valley-hospital/lobectomy-wedge-resection-pneumonectomy/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/mastectomy/",
+      "to": "/hospital/tweed-valley-hospital/mastectomy/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/mastoidectomy/",
+      "to": "/hospital/tweed-valley-hospital/mastoidectomy/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/microlaryngoscopy/",
+      "to": "/hospital/tweed-valley-hospital/microlaryngoscopy/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/myomectomy/",
+      "to": "/hospital/tweed-valley-hospital/myomectomy/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/myringotomy/",
+      "to": "/hospital/tweed-valley-hospital/myringotomy/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/nasal-cautery/",
+      "to": "/hospital/tweed-valley-hospital/nasal-cautery/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/nasal-polypectomy/",
+      "to": "/hospital/tweed-valley-hospital/nasal-polypectomy/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/nasendoscopy/",
+      "to": "/hospital/tweed-valley-hospital/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/nephrectomy/",
+      "to": "/hospital/tweed-valley-hospital/nephrectomy/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/nerve-decompression/",
+      "to": "/hospital/tweed-valley-hospital/nerve-decompression/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/orchidectomy/",
+      "to": "/hospital/tweed-valley-hospital/orchidectomy/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/orchidopexy/",
+      "to": "/hospital/tweed-valley-hospital/orchidopexy/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/osteotomy/",
+      "to": "/hospital/tweed-valley-hospital/osteotomy/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/parathyroidectomy/",
+      "to": "/hospital/tweed-valley-hospital/parathyroidectomy/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/parotidectomy-submandibular-gland-excision-of/",
+      "to": "/hospital/tweed-valley-hospital/parotidectomy-submandibular-gland-excision-of/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/pilonidal-sinus-surgery/",
+      "to": "/hospital/tweed-valley-hospital/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/prolapse-repair/",
+      "to": "/hospital/tweed-valley-hospital/prolapse-repair/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/prostate-biopsy/",
+      "to": "/hospital/tweed-valley-hospital/prostate-biopsy/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/prostate-surgery/",
+      "to": "/hospital/tweed-valley-hospital/prostate-surgery/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/pyeloplasty-correction-of-ureteropelvic-junction/",
+      "to": "/hospital/tweed-valley-hospital/pyeloplasty-correction-of-ureteropelvic-junction/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/radical-neck-dissection/",
+      "to": "/hospital/tweed-valley-hospital/radical-neck-dissection/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/repair-of-obstructing-hiatus-hernia/",
+      "to": "/hospital/tweed-valley-hospital/repair-of-obstructing-hiatus-hernia/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/rotator-cuff-repair/",
+      "to": "/hospital/tweed-valley-hospital/rotator-cuff-repair/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/salpingo-oophorectomy-oophorectomy-ovarian-cystectomy/",
+      "to": "/hospital/tweed-valley-hospital/salpingo-oophorectomy-oophorectomy-ovarian-cystectomy/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/septoplasty/",
+      "to": "/hospital/tweed-valley-hospital/septoplasty/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/shoulder-joint-replacement/",
+      "to": "/hospital/tweed-valley-hospital/shoulder-joint-replacement/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/skin-lesion-removal/",
+      "to": "/hospital/tweed-valley-hospital/skin-lesion-removal/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/stapedectomy/",
+      "to": "/hospital/tweed-valley-hospital/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/stone-s-urinary-tract-removal-of/",
+      "to": "/hospital/tweed-valley-hospital/stone-s-urinary-tract-removal-of/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/stress-incontinence-surgery/",
+      "to": "/hospital/tweed-valley-hospital/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/tendon-release/",
+      "to": "/hospital/tweed-valley-hospital/tendon-release/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/thyroidectomy-hemi-thyroidectomy/",
+      "to": "/hospital/tweed-valley-hospital/thyroidectomy-hemi-thyroidectomy/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/toenail-surgery/",
+      "to": "/hospital/tweed-valley-hospital/toenail-surgery/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/tonsillectomy/",
+      "to": "/hospital/tweed-valley-hospital/tonsillectomy/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/trigger-finger-release/",
+      "to": "/hospital/tweed-valley-hospital/trigger-finger-release/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/turbinectomy/",
+      "to": "/hospital/tweed-valley-hospital/turbinectomy/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/ureteric-stent-insertion-of/",
+      "to": "/hospital/tweed-valley-hospital/ureteric-stent-insertion-of/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/urethra-dilatation-of/",
+      "to": "/hospital/tweed-valley-hospital/urethra-dilatation-of/"
+    },
+    {
+      "from": "/hospital/the-tweed-hospital/varicose-vein-surgery/",
+      "to": "/hospital/tweed-valley-hospital/varicose-vein-surgery/"
     },
     {
       "from": "/hospital/tweed-valley-hospital/amputation-of-limb/",
-      "to": "/hospital/the-tweed-hospital/amputation-of-limb/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/anal-fissure-repair-of/",
-      "to": "/hospital/the-tweed-hospital/anal-fissure-repair-of/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/arthrodesis/",
-      "to": "/hospital/the-tweed-hospital/arthrodesis/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/arthroscopy/",
-      "to": "/hospital/the-tweed-hospital/arthroscopy/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/axillary-node-dissection/",
-      "to": "/hospital/the-tweed-hospital/axillary-node-dissection/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/bartholins-abscess-drainage/",
-      "to": "/hospital/the-tweed-hospital/bartholins-abscess-drainage/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/breast-lump-removal/",
-      "to": "/hospital/the-tweed-hospital/breast-lump-removal/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/breast-prosthesis-removal-of/",
-      "to": "/hospital/the-tweed-hospital/breast-prosthesis-removal-of/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/breast-reconstruction/",
-      "to": "/hospital/the-tweed-hospital/breast-reconstruction/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/breast-reduction/",
-      "to": "/hospital/the-tweed-hospital/breast-reduction/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/bunion-surgery/",
-      "to": "/hospital/the-tweed-hospital/bunion-surgery/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/carpal-tunnel-surgery/",
-      "to": "/hospital/the-tweed-hospital/carpal-tunnel-surgery/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/circumcision/",
-      "to": "/hospital/the-tweed-hospital/circumcision/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/colectomy-anterior-resection-large-bowel-resection/",
-      "to": "/hospital/the-tweed-hospital/colectomy-anterior-resection-large-bowel-resection/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/cone-biopsy/",
-      "to": "/hospital/the-tweed-hospital/cone-biopsy/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/curettage-and-evacuation-of-uterus/",
-      "to": "/hospital/the-tweed-hospital/curettage-and-evacuation-of-uterus/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/cystectomy/",
-      "to": "/hospital/the-tweed-hospital/cystectomy/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/cystoscopy/",
-      "to": "/hospital/the-tweed-hospital/cystoscopy/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/dialysis-access-surgery/",
-      "to": "/hospital/the-tweed-hospital/dialysis-access-surgery/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/dilatation-and-curettage/",
-      "to": "/hospital/the-tweed-hospital/dilatation-and-curettage/"
+      "to": "/hospital/tweed-valley-hospital/"
     },
     {
       "from": "/hospital/tweed-valley-hospital/discectomy/",
-      "to": "/hospital/the-tweed-hospital/discectomy/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/dupuytrens-contracture-surgery/",
-      "to": "/hospital/the-tweed-hospital/dupuytrens-contracture-surgery/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/eardrum-repair/",
-      "to": "/hospital/the-tweed-hospital/eardrum-repair/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/endometrial-ablation/",
-      "to": "/hospital/the-tweed-hospital/endometrial-ablation/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/epididymal-cyst-removal-of/",
-      "to": "/hospital/the-tweed-hospital/epididymal-cyst-removal-of/"
+      "to": "/hospital/tweed-valley-hospital/"
     },
     {
       "from": "/hospital/tweed-valley-hospital/examination-of-eye-under-anaesthesia/",
-      "to": "/hospital/the-tweed-hospital/examination-of-eye-under-anaesthesia/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/exostosis-excision-of/",
-      "to": "/hospital/the-tweed-hospital/exostosis-excision-of/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/female-sterilisation/",
-      "to": "/hospital/the-tweed-hospital/female-sterilisation/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/fracture-non-union-treatment-of/",
-      "to": "/hospital/the-tweed-hospital/fracture-non-union-treatment-of/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/functional-endoscopic-sinus-surgery/",
-      "to": "/hospital/the-tweed-hospital/functional-endoscopic-sinus-surgery/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/fundoplication/",
-      "to": "/hospital/the-tweed-hospital/fundoplication/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/gallbladder-removal/",
-      "to": "/hospital/the-tweed-hospital/gallbladder-removal/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/ganglion-excision-of/",
-      "to": "/hospital/the-tweed-hospital/ganglion-excision-of/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/grommets/",
-      "to": "/hospital/the-tweed-hospital/grommets/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/haemorrhoid-surgery/",
-      "to": "/hospital/the-tweed-hospital/haemorrhoid-surgery/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/hernia-repair/",
-      "to": "/hospital/the-tweed-hospital/hernia-repair/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/hip-replacement/",
-      "to": "/hospital/the-tweed-hospital/hip-replacement/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/hydrocele-repair-of/",
-      "to": "/hospital/the-tweed-hospital/hydrocele-repair-of/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/hysterectomy/",
-      "to": "/hospital/the-tweed-hospital/hysterectomy/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/inguinal-hernia-repair/",
-      "to": "/hospital/the-tweed-hospital/inguinal-hernia-repair/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/knee-replacement/",
-      "to": "/hospital/the-tweed-hospital/knee-replacement/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/laparoscopy/",
-      "to": "/hospital/the-tweed-hospital/laparoscopy/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/lingual-or-maxillary-frenulum-surgery/",
-      "to": "/hospital/the-tweed-hospital/lingual-or-maxillary-frenulum-surgery/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/lithotripsy/",
-      "to": "/hospital/the-tweed-hospital/lithotripsy/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/lletz-procedure/",
-      "to": "/hospital/the-tweed-hospital/lletz-procedure/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/lobectomy-wedge-resection-pneumonectomy/",
-      "to": "/hospital/the-tweed-hospital/lobectomy-wedge-resection-pneumonectomy/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/mastectomy/",
-      "to": "/hospital/the-tweed-hospital/mastectomy/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/mastoidectomy/",
-      "to": "/hospital/the-tweed-hospital/mastoidectomy/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/microlaryngoscopy/",
-      "to": "/hospital/the-tweed-hospital/microlaryngoscopy/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/myomectomy/",
-      "to": "/hospital/the-tweed-hospital/myomectomy/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/myringotomy/",
-      "to": "/hospital/the-tweed-hospital/myringotomy/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/nasal-cautery/",
-      "to": "/hospital/the-tweed-hospital/nasal-cautery/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/nasal-polypectomy/",
-      "to": "/hospital/the-tweed-hospital/nasal-polypectomy/"
+      "to": "/hospital/tweed-valley-hospital/"
     },
     {
       "from": "/hospital/tweed-valley-hospital/nasendoscopy/",
-      "to": "/hospital/the-tweed-hospital/nasendoscopy/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/nephrectomy/",
-      "to": "/hospital/the-tweed-hospital/nephrectomy/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/nerve-decompression/",
-      "to": "/hospital/the-tweed-hospital/nerve-decompression/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/orchidectomy/",
-      "to": "/hospital/the-tweed-hospital/orchidectomy/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/orchidopexy/",
-      "to": "/hospital/the-tweed-hospital/orchidopexy/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/osteotomy/",
-      "to": "/hospital/the-tweed-hospital/osteotomy/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/parathyroidectomy/",
-      "to": "/hospital/the-tweed-hospital/parathyroidectomy/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/parotidectomy-submandibular-gland-excision-of/",
-      "to": "/hospital/the-tweed-hospital/parotidectomy-submandibular-gland-excision-of/"
+      "to": "/hospital/tweed-valley-hospital/"
     },
     {
       "from": "/hospital/tweed-valley-hospital/pilonidal-sinus-surgery/",
-      "to": "/hospital/the-tweed-hospital/pilonidal-sinus-surgery/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/prolapse-repair/",
-      "to": "/hospital/the-tweed-hospital/prolapse-repair/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/prostate-biopsy/",
-      "to": "/hospital/the-tweed-hospital/prostate-biopsy/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/prostate-surgery/",
-      "to": "/hospital/the-tweed-hospital/prostate-surgery/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/pyeloplasty-correction-of-ureteropelvic-junction/",
-      "to": "/hospital/the-tweed-hospital/pyeloplasty-correction-of-ureteropelvic-junction/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/radical-neck-dissection/",
-      "to": "/hospital/the-tweed-hospital/radical-neck-dissection/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/repair-of-obstructing-hiatus-hernia/",
-      "to": "/hospital/the-tweed-hospital/repair-of-obstructing-hiatus-hernia/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/rotator-cuff-repair/",
-      "to": "/hospital/the-tweed-hospital/rotator-cuff-repair/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/salpingo-oophorectomy-oophorectomy-ovarian-cystectomy/",
-      "to": "/hospital/the-tweed-hospital/salpingo-oophorectomy-oophorectomy-ovarian-cystectomy/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/septoplasty/",
-      "to": "/hospital/the-tweed-hospital/septoplasty/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/shoulder-joint-replacement/",
-      "to": "/hospital/the-tweed-hospital/shoulder-joint-replacement/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/skin-lesion-removal/",
-      "to": "/hospital/the-tweed-hospital/skin-lesion-removal/"
+      "to": "/hospital/tweed-valley-hospital/"
     },
     {
       "from": "/hospital/tweed-valley-hospital/stapedectomy/",
-      "to": "/hospital/the-tweed-hospital/stapedectomy/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/stone-s-urinary-tract-removal-of/",
-      "to": "/hospital/the-tweed-hospital/stone-s-urinary-tract-removal-of/"
+      "to": "/hospital/tweed-valley-hospital/"
     },
     {
       "from": "/hospital/tweed-valley-hospital/stress-incontinence-surgery/",
-      "to": "/hospital/the-tweed-hospital/stress-incontinence-surgery/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/tendon-release/",
-      "to": "/hospital/the-tweed-hospital/tendon-release/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/thyroidectomy-hemi-thyroidectomy/",
-      "to": "/hospital/the-tweed-hospital/thyroidectomy-hemi-thyroidectomy/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/toenail-surgery/",
-      "to": "/hospital/the-tweed-hospital/toenail-surgery/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/tonsillectomy/",
-      "to": "/hospital/the-tweed-hospital/tonsillectomy/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/trigger-finger-release/",
-      "to": "/hospital/the-tweed-hospital/trigger-finger-release/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/turbinectomy/",
-      "to": "/hospital/the-tweed-hospital/turbinectomy/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/ureteric-stent-insertion-of/",
-      "to": "/hospital/the-tweed-hospital/ureteric-stent-insertion-of/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/urethra-dilatation-of/",
-      "to": "/hospital/the-tweed-hospital/urethra-dilatation-of/"
-    },
-    {
-      "from": "/hospital/tweed-valley-hospital/varicose-vein-surgery/",
-      "to": "/hospital/the-tweed-hospital/varicose-vein-surgery/"
+      "to": "/hospital/tweed-valley-hospital/"
     },
     {
       "from": "/attribution/",

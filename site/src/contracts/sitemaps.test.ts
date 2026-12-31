@@ -5,6 +5,7 @@ import { readDist } from '../lib/dist';
 import { hasNoindex } from '../lib/noindex';
 import { indexablePairPaths, pairRoutes } from '../lib/pair-page';
 import { MAX_BYTES, MAX_URLS, releaseDate } from '../lib/sitemap';
+import pairs from './tweed-valley-pairs.json' with { type: 'json' };
 
 const dist = new URL('../../dist/', import.meta.url);
 if (!existsSync(dist)) {
@@ -123,5 +124,13 @@ describe('the redirects, against the pages built', () => {
   // The Tweed targets exist only in the real data, so the fixture dist cannot hold them.
   it.runIf(onRealDist)('ends every redirect at a page that is built', () => {
     expect(redirects.filter((r) => !built.has(r.to.split('#')[0] ?? ''))).toEqual([]);
+  });
+
+  it.runIf(onRealDist)('serves or redirects every earlier Tweed Valley pair address', () => {
+    const sources = new Set(redirects.map((r) => r.from));
+    const lost = pairs
+      .map((slug) => `/hospital/tweed-valley-hospital/${slug}/`)
+      .filter((address) => !built.has(address) && !sources.has(address));
+    expect(lost).toEqual([]);
   });
 });
