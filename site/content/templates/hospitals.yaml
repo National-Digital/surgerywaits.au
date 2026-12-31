@@ -14,7 +14,7 @@ state_count_many: '{count} public hospitals'
 closed_tag: Closed
 types_one: 1 surgery type this period
 types_many: '{count} surgery types this period'
-types_none: not reported for this period
+types_none: Not reported for this period
 earlier_one: 1 surgery type last reported earlier
 earlier_many: '{count} surgery types last reported earlier'
 names_label: Also known as
