@@ -50,6 +50,7 @@ npm run a11y            # accessibility checks on their fixture pages (npx playw
 npm run a11y -- site/dist-preview /dev/primitives/   # the same checks on the preview page, after build:preview
 npm run html -- site/dist    # the W3C Nu Html Checker over the built pages, after npm run build; needs Java 21 (JAVA names the binary)
 npm run links -- site/dist   # internal links, assets and fragments on the built pages, after npm run build
+npm run addresses -- site/dist   # on a build of the pinned data: every published address is built or redirected; add --write to record it
 npm run weight -- site/dist  # page and script weight against scripts/page-weight-budget.json, after npm run build
 npm run extractability -- site/dist [--strict]  # Readability and trafilatura against the floors in scripts/extractability.json (up to 20 evenly spaced pages per template plus the first and last; --strict also fails a stale exception), after npm run build; needs uv and `uv sync` in pipeline/
 EXTRACT_TEST=1 npx vitest run scripts/extractability.test.ts  # proves the gate fails a page built to fail it
@@ -143,6 +144,14 @@ Each file lands in `pipeline/.downloads/<sha256>`, which git ignores. A file alr
 right hash is not fetched again. The pull retries transport errors and 5xx responses a few times,
 then stops. It stops at once on a 4xx or a hash that differs from the pin, and it keeps nothing
 from a failed download. The tests never use the network.
+
+### Published addresses
+
+A surgery or a hospital can drop out of a new release, and its page is then no longer built. After a
+change that adds or removes pages, build the site from the real dist and run
+`npm run addresses -- site/dist --write`. It records each new address in `data/addresses.txt` and
+adds a redirect to `data/redirects.json` for each address that is no longer built. Commit both files.
+The data refresh workflow runs the same command and puts both files in its pull request.
 
 ### Checking the dist against the previous site's data
 
@@ -249,22 +258,22 @@ refuses a remote connection, send or lookup.
 
 ## Checks on each pull request
 
-| Check                           | What it does                                                                                                                                    |
-| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Check sign-off                  | Confirms every commit has a `Signed-off-by` line.                                                                                               |
-| Check title                     | Confirms the pull request title is a Conventional Commit.                                                                                       |
-| Secret scan (gitleaks)          | Scans the full history for credentials.                                                                                                         |
-| Workflow lint                   | Lints the workflow files under `.github/workflows/` and every shell file.                                                                       |
-| Review dependency changes       | Fails on a new dependency with a known high or critical vulnerability.                                                                          |
-| Analyze (actions)               | Runs CodeQL static analysis on the workflows.                                                                                                   |
-| Analyze (javascript-typescript) | Runs CodeQL static analysis on the TypeScript and JavaScript.                                                                                   |
-| Analyze (python)                | Runs CodeQL static analysis on the Python.                                                                                                      |
-| Site checks                     | Runs ESLint, Prettier, `astro check` and the TypeScript compiler, knip and vitest on the fixture dist.                                          |
-| Worker build                    | Builds the site, runs the HTML and link gates, checks the Worker types are current and runs `wrangler deploy --dry-run`.                        |
-| Pipeline checks                 | Runs ruff, pyright and pytest on the pipeline.                                                                                                  |
-| Data checks                     | Pulls the pinned publicdata.au files, runs the whole pipeline suite with no unplanned skips, and runs the HTML and link gates on the real site. |
-| Accessibility                   | Proves each check fires on a page built to fail it, then audits the preview page, at two widths, light and dark.                                |
-| Repository tests                | Checks every workflow against the repository's rules, such as pinned actions and least-privilege permissions.                                   |
+| Check                           | What it does                                                                                                                                                       |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Check sign-off                  | Confirms every commit has a `Signed-off-by` line.                                                                                                                  |
+| Check title                     | Confirms the pull request title is a Conventional Commit.                                                                                                          |
+| Secret scan (gitleaks)          | Scans the full history for credentials.                                                                                                                            |
+| Workflow lint                   | Lints the workflow files under `.github/workflows/` and every shell file.                                                                                          |
+| Review dependency changes       | Fails on a new dependency with a known high or critical vulnerability.                                                                                             |
+| Analyze (actions)               | Runs CodeQL static analysis on the workflows.                                                                                                                      |
+| Analyze (javascript-typescript) | Runs CodeQL static analysis on the TypeScript and JavaScript.                                                                                                      |
+| Analyze (python)                | Runs CodeQL static analysis on the Python.                                                                                                                         |
+| Site checks                     | Runs ESLint, Prettier, `astro check` and the TypeScript compiler, knip and vitest on the fixture dist.                                                             |
+| Worker build                    | Builds the site, runs the HTML and link gates, checks the Worker types are current and runs `wrangler deploy --dry-run`.                                           |
+| Pipeline checks                 | Runs ruff, pyright and pytest on the pipeline.                                                                                                                     |
+| Data checks                     | Pulls the pinned publicdata.au files, runs the whole pipeline suite with no unplanned skips, and runs the HTML, link and published-address gates on the real site. |
+| Accessibility                   | Proves each check fires on a page built to fail it, then audits the preview page, at two widths, light and dark.                                                   |
+| Repository tests                | Checks every workflow against the repository's rules, such as pinned actions and least-privilege permissions.                                                      |
 
 More checks will join this list as the pipeline and the site are built, and each is added here
 when it starts to run.
@@ -289,7 +298,7 @@ whose names are stable enough to require as status checks.
   the whole pytest suite with `SURGERYWAITS_REQUIRE_DATA=1`, which turns any skip whose reason
   does not start with `planned:` into a failure, so a missing pinned file cannot hide. Set the
   same variable locally after a pull to see the same result. It then builds the site from the real
-  dist, runs the HTML, link, weight and extractability gates, installs Chromium and prints the compare sheet on the
+  dist, runs the HTML, link, published-address, weight and extractability gates, installs Chromium and prints the compare sheet on the
   real figures, which must fit one page.
 - `Accessibility` installs Chromium with `npx playwright install --with-deps chromium`, then runs
   `npm run a11y` and the tests in `scripts/a11y.test.ts`. The first proves each accessibility

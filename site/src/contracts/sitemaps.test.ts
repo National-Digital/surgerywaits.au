@@ -123,7 +123,12 @@ describe('the redirects, against the pages built', () => {
 
   // The Tweed targets exist only in the real data, so the fixture dist cannot hold them.
   it.runIf(onRealDist)('ends every redirect at a page that is built', () => {
-    expect(redirects.filter((r) => !built.has(r.to.split('#')[0] ?? ''))).toEqual([]);
+    // A redirected data file ends at a built file, which the page list does not hold.
+    const missing = redirects.filter(({ to }) => {
+      const page = to.split('#')[0] ?? '';
+      return page.endsWith('.json') ? !existsSync(new URL(`.${page}`, dist)) : !built.has(page);
+    });
+    expect(missing).toEqual([]);
   });
 
   it.runIf(onRealDist)('serves or redirects every earlier Tweed Valley pair address', () => {

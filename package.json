@@ -25,6 +25,7 @@
     "a11y": "node scripts/a11y.ts",
     "html": "node scripts/html.ts",
     "links": "node scripts/links.ts",
+    "addresses": "node scripts/addresses.ts",
     "extractability": "node scripts/extractability.ts",
     "weight": "node scripts/weight.ts",
     "jsonld:parity": "node scripts/jsonld-parity.ts check"
