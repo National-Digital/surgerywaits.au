@@ -29,13 +29,10 @@ BASE = "https://publicdata.au"
 OUT = Path(__file__).resolve().parents[1] / "tests" / "fixtures"
 
 # Hospitals chosen across NSW, Vic, Qld and the ACT: one with every marker, one closed, one
-# ordinary, two sharing the alias "Wollongong", a hospital published under a new name beside its
-# old one, and a hospital whose name a network also carries.
+# ordinary, two sharing the alias "Wollongong", one the register has renamed, and a hospital whose
+# name a network also carries.
 HOSPITALS = {
-    "ACT": [
-        "North Canberra Hospital",
-        "North Canberra Hospital (previously known as Calvary Public Hospital Bruce)",
-    ],
+    "ACT": ["North Canberra Hospital"],
     "NSW": [
         "Armidale Hospital",
         "Bourke Multi Purpose Service",
@@ -61,12 +58,19 @@ SHARED_ALIAS_PAIR = [
     "Western District Health Service [Hamilton]",
     "Western District Health Service [Penshurst]",
 ]
+# Kept for these procedures only, so every name in procedure-synonyms.yaml has a page.
+WITNESSES = {
+    "The Children's Hospital at Westmead": {
+        "Probing of naso-lacrimal duct",
+        "Vitrectomy (including buckling/cryotherapy)",
+    },
+}
 NATIONAL = "NAT"
 # Noosa has no public hospital in the register, and the state total is not a facility.
 QLD_FACILITIES = [
     "Ayr",
     "Cooktown",
-    "Mater Adult",
+    "Mater Brisbane",
     "Cairns",
     "Thursday Island",
     "Noosa",
@@ -174,6 +178,18 @@ def cut_waits(table: pa.Table, names: set[str]) -> pa.Table:
         strict=True,
     )
     keep = [u in names and (y in newest[u] or m is not None) for u, y, m in rows]
+    if "intended_procedure" in table.column_names:
+        rows = zip(
+            table["reporting_unit"].to_pylist(),
+            table["year"].to_pylist(),
+            table["intended_procedure"].to_pylist(),
+            strict=True,
+        )
+        latest = max(table["year"].to_pylist())
+        keep = [
+            kept or (y == latest and p in WITNESSES.get(u, ()))
+            for kept, (u, y, p) in zip(keep, rows, strict=True)
+        ]
     hospitals = take(table, keep)
     return pa.concat_tables([hospitals, cut_benchmarks(table, hospitals)])
 
@@ -339,7 +355,7 @@ def main() -> None:
         ctx["codes"], ctx["related"] = plan_register(
             pq.read_table(fetched["au-myhospitals-reporting-units"][2]),
             pq.read_table(fetched["au-myhospitals-reporting-unit-mappings"][2]),
-            names | set(SHARED_ALIAS_PAIR),
+            names | set(SHARED_ALIAS_PAIR) | set(WITNESSES),
         )
         for slug in SLUGS:
             version, digest, path = fetched[slug]

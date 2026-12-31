@@ -562,8 +562,8 @@ describe('Built pair pages', () => {
     expect(indexable.length + thin.length).toBe(pairPages().length);
     if (onRealDist) {
       // The counts for the pinned source versions, so a change to the rule or the data shows here.
-      expect(thin).toHaveLength(6662);
-      expect(indexable).toHaveLength(6264);
+      expect(thin).toHaveLength(6755);
+      expect(indexable).toHaveLength(6478);
     }
   });
 
@@ -1091,6 +1091,8 @@ describe('Built health service pages', () => {
     'womens-and-childrens-health-network',
     'yorke-and-northern',
   ];
+  // Networks whose hospitals first report in the 2025–26 release.
+  const added = ['central-highlands-rural-health', 'colac-area-health', 'echuca-regional-health'];
 
   it('build the index and a page for each network file, and on the real data exactly the earlier addresses', () => {
     const built = mine().map(({ path }) => address(path));
@@ -1100,7 +1102,7 @@ describe('Built health service pages', () => {
     );
     if (onRealDist) {
       expect(built.sort()).toEqual(
-        ['/health-service/', ...earlier.map((slug) => `/health-service/${slug}/`)].sort(),
+        ['/health-service/', ...[...earlier, ...added].map((slug) => `/health-service/${slug}/`)].sort(),
       );
     }
   });

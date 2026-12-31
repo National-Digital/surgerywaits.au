@@ -72,7 +72,7 @@ describe('Hospital page', () => {
     const description = fill(t.description, {
       hospital: hospital.name,
       state: t.states[hospital.state],
-      period: '2024–25',
+      period: '2025–26',
     });
     expect(html).toContain(`<meta name="description" content="${description}">`);
   });
@@ -197,7 +197,7 @@ describe('Closed hospital page', () => {
 
 describe('Hospital page with only earlier figures', () => {
   it('says every figure is from an earlier period and shows no rank', async () => {
-    const slug = 'north-canberra-hospital-previously-known-as-calvary-public-hospital-bruce';
+    const slug = 'bulli-hospital';
     const hospital = readHospital(slug);
     expect(hospital.surgeries.every((s) => s.stale)).toBe(true);
     const html = await build(slug);

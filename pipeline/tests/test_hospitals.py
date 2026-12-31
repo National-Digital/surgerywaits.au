@@ -243,6 +243,6 @@ def test_a_duplicate_mapping_for_a_hospital_fails_closed() -> None:
 def test_the_full_register_at_the_pinned_versions() -> None:
     units, mappings, records = pinned(*REGISTER_SLUGS)
     register = load_register(units, mappings, records)
-    assert len(register.hospitals) + len(register.excluded_private) == 1166  # noqa: PLR2004
-    assert len(register.hospitals) == 714  # noqa: PLR2004
-    assert len(register.excluded_private) == 452  # noqa: PLR2004
+    assert len(register.hospitals) + len(register.excluded_private) == 1168  # noqa: PLR2004
+    assert len(register.hospitals) == 715  # noqa: PLR2004
+    assert len(register.excluded_private) == 453  # noqa: PLR2004

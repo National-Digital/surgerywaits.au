@@ -148,7 +148,7 @@ def test_an_override_stops_the_build_when_either_side_is_renamed() -> None:
 
 
 def test_the_override_table_is_small_and_names_each_hospital_once() -> None:
-    assert sorted(OVERRIDES) == ["120", "200", "22", "33"]
+    assert sorted(OVERRIDES) == ["1", "120", "200", "22", "33", "35"]
     codes = [o.hospital_code for o in OVERRIDES.values()]
     assert len(set(codes)) == len(codes)
     assert all(isinstance(o, Override) for o in OVERRIDES.values())
@@ -156,7 +156,7 @@ def test_the_override_table_is_small_and_names_each_hospital_once() -> None:
 
 def test_two_facilities_for_one_hospital_are_both_left_out() -> None:
     hospitals = [_hospital("H0001", "Alpha Hospital", alternatives=("Beta",))]
-    result = map_facilities({"1": "Alpha", "2": "Beta"}, hospitals)
+    result = map_facilities({"1": "Alpha", "2": "Beta"}, hospitals, overrides={})
     assert result.matches == ()
     assert {u.reason for u in result.unmapped} == {
         "another facility maps to the same hospital H0001"
@@ -168,7 +168,7 @@ def test_a_closed_hospital_or_one_in_another_state_is_never_matched() -> None:
         _hospital("H0001", "Alpha Hospital", closed=True),
         _hospital("H0002", "Beta Hospital", state="NSW"),
     ]
-    result = map_facilities({"1": "Alpha", "2": "Beta"}, hospitals)
+    result = map_facilities({"1": "Alpha", "2": "Beta"}, hospitals, overrides={})
     assert result.matches == ()
     assert [u.reason for u in result.unmapped] == [
         "the national register lists H0001 as closed",
@@ -295,7 +295,7 @@ def test_unmapped_facilities_leave_no_records() -> None:
 def test_the_fixtures_map_by_name_and_leave_the_rest_out() -> None:
     overlay = _fixture_overlay()
     assert [(m.facility_name, m.hospital_code) for m in overlay.facilities.matches] == [
-        ("Mater Adult", "H0385"),
+        ("Mater Brisbane", "H0385"),
         ("Ayr", "H0482"),
         ("Cooktown", "H0496"),
     ]
@@ -306,8 +306,8 @@ def test_the_fixtures_map_by_name_and_leave_the_rest_out() -> None:
     ]
     assert [n.facility_code for n in overlay.facilities.not_facilities] == ["99999"]
     assert [r.hospital_code for r in overlay.records] == ["H0385", "H0482", "H0496"]
-    assert overlay.quarters == (SEP_25,)
-    assert all(r.release_date == date(2025, 10, 28) for r in overlay.records)
+    assert overlay.quarters == (Quarter(2026, 2),)
+    assert all(r.release_date == date(2026, 8, 2) for r in overlay.records)
 
 
 def test_the_overlay_is_repeatable_and_ordered() -> None:
@@ -384,8 +384,10 @@ def test_real_data_maps_every_facility_but_one_and_every_specialty() -> None:
     overlay, _ = _real()
     facilities = overlay.facilities
     by_name = sum(m.matched_by is MatchedBy.NAME for m in facilities.matches)
-    assert (len(facilities.matches), by_name) == (48, 44)
+    assert (len(facilities.matches), by_name) == (50, 44)
     assert {m.facility_code for m in facilities.matches if m.matched_by is MatchedBy.OVERRIDE} == {
+        "1",
+        "35",
         "22",
         "33",
         "120",
@@ -397,18 +399,19 @@ def test_real_data_maps_every_facility_but_one_and_every_specialty() -> None:
     assert [(n.facility_code, n.facility_name) for n in facilities.not_facilities] == [
         ("99999", "Queensland Reporting Hospitals")
     ]
-    assert overlay.quarters == (SEP_25,)
-    assert (len(overlay.specialties), len(overlay.records)) == (11, 48)
+    assert overlay.quarters == (Quarter(2026, 2),)
+    assert (len(overlay.specialties), len(overlay.records)) == (11, 50)
     assert (
         sum(len(r.categories) for r in overlay.records),
         sum(len(r.specialties) for r in overlay.records),
-    ) == (144, 240)
-    assert {r.release_date for r in overlay.records} == {date(2025, 10, 28)}
+    ) == (150, 255)
+    assert {r.release_date for r in overlay.records} == {date(2026, 8, 2)}
     states = [f.state for r in overlay.records for f in r.total]
     assert (states.count(FigureState.PUBLISHED), states.count(FigureState.NOT_PUBLISHED)) == (
-        429,
+        445,
         3,
     )
+    assert states.count(FigureState.NOT_REPORTED) == 2  # noqa: PLR2004
     assert overlay == _real()[0]
 
 
@@ -417,7 +420,7 @@ def test_real_data_needs_each_override() -> None:
     names = {m.facility_code: m.facility_name for m in overlay.facilities.matches}
     names |= {u.facility_code: u.facility_name for u in overlay.facilities.unmapped}
     bare = map_facilities(names, register.hospitals, overrides={})
-    assert {u.facility_code for u in bare.unmapped} == {"22", "33", "120", "200", "346"}
+    assert {u.facility_code for u in bare.unmapped} == {"1", "22", "33", "35", "120", "200", "346"}
     assert {u.facility_code: u.reason for u in bare.unmapped}["200"] == (
         "more than one national hospital carries this name: H0489, H0536"
     )
