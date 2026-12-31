@@ -7,6 +7,7 @@ import DataPassport from './DataPassport.astro';
 import DataTable from './DataTable.astro';
 import LinkList from './LinkList.astro';
 import SafetyBlock from './SafetyBlock.astro';
+import Summary from './Summary.astro';
 import StatTile from './StatTile.astro';
 import StatTiles from './StatTiles.astro';
 import TrendChart from './TrendChart.astro';
@@ -14,6 +15,7 @@ import { getHospitalTemplate, getSite, getUrgencyTemplate, label } from '../lib/
 import { formatHospitals } from '../lib/format';
 import { busiestStates, listable, roleLabels } from '../lib/surgery-page';
 import { fill } from '../lib/slots';
+import { urgencyStateSummary } from '../lib/summary';
 import { statePath, stateName } from '../lib/state-page';
 import {
   NATIONAL_SCOPE,
@@ -47,6 +49,7 @@ const here = state === undefined ? undefined : stateName(state);
 const rows = listable(surgery).filter((r) => state === undefined || r.state === state);
 const table = categoryRows(surgery, rows);
 const hospitals = formatHospitals(publishedShares(surgery, rows));
+const words = here === undefined ? [] : urgencyStateSummary(here, category, surgery, rows);
 const linked = new Set(categoryStates(surgery));
 const columns = URGENCY_ROLES.map((role) => ({ heading: roles[role], role }));
 const own =
@@ -227,6 +230,7 @@ const crumbs = [
         <p>{fill(t.hospitals_none, { category: category.label, period: surgery.period })}</p>
       </div>
     )}
+    <Summary paragraphs={words} />
   </section>
 
   <div class="o-columns">

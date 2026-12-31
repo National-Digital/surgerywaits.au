@@ -9,6 +9,7 @@ import NearbyHospitals from '../../../components/NearbyHospitals.astro';
 import Notice from '../../../components/Notice.astro';
 import QueenslandTiles from '../../../components/QueenslandTiles.astro';
 import SafetyBlock from '../../../components/SafetyBlock.astro';
+import Summary from '../../../components/Summary.astro';
 import StatTile from '../../../components/StatTile.astro';
 import StatTiles from '../../../components/StatTiles.astro';
 import TrendChart from '../../../components/TrendChart.astro';
@@ -35,7 +36,9 @@ import { networkPath } from '../../../lib/health-service-page';
 import { hospital as hospitalNode, hospitalId } from '../../../lib/json-ld';
 import { isBuilt } from '../../../lib/links';
 import { fill } from '../../../lib/slots';
-import { roleLabels } from '../../../lib/surgery-page';
+import { KINDS, roleLabels } from '../../../lib/surgery-page';
+import { hospitalSurgerySummary, hospitalUrgencySummary } from '../../../lib/summary';
+import { categories } from '../../../lib/urgency-page';
 import type { Role } from '../../../lib/format';
 
 interface Props {
@@ -81,6 +84,9 @@ const about = [
 
 const order = Object.keys(t.urgency);
 const tiles = urgencyTiles(data, t.urgency, order);
+const urgencyWords = hospitalUrgencySummary(data, tiles, categories());
+const procedureWords = hospitalSurgerySummary(data, KINDS.procedure);
+const specialtyWords = hospitalSurgerySummary(data, KINDS.specialty);
 const procedures = procedureTable(hospital);
 const specialties = specialtyTable(hospital);
 const columns = TABLE_ROLES.map((role) => ({ heading: roleLabel[role], role }));
@@ -155,6 +161,10 @@ const nearbyItems =
         <p>{t.urgency_intro}</p>
         <p>{t.urgency_note}</p>
         <p>{t.ranking}</p>
+        {urgencyWords.map((paragraph) => (
+          // eslint-disable-next-line @typescript-eslint/no-unsafe-return -- the Astro parser types JSX as error
+          <p>{paragraph}</p>
+        ))}
         <StatTiles>
           {tiles.map((tile) => (
             // eslint-disable-next-line @typescript-eslint/no-unsafe-return -- the Astro parser types JSX as error
@@ -189,6 +199,7 @@ const nearbyItems =
         rows={procedures.rows}
         {...(procedures.span ? { span: procedures.span } : {})}
       />
+      <Summary paragraphs={procedureWords} />
     </section>
   )}
 
@@ -206,6 +217,7 @@ const nearbyItems =
         rows={specialties.rows}
         {...(specialties.span ? { span: specialties.span } : {})}
       />
+      <Summary paragraphs={specialtyWords} />
     </section>
   )}
 

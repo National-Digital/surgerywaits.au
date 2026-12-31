@@ -1,0 +1,25 @@
+---
+interface Props {
+  paragraphs: readonly string[];
+}
+
+const { paragraphs } = Astro.props;
+---
+
+{paragraphs.map((paragraph) => (
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-return -- the Astro parser types JSX as error
+  <p class="c-summary">{paragraph}</p>
+))}
+
+<style>
+  @layer components {
+    .c-summary {
+      max-width: var(--measure);
+      margin-inline: max(var(--space-5), (100% - var(--measure)) / 2) var(--space-5);
+    }
+
+    .c-summary:last-child {
+      margin-block-end: var(--space-8);
+    }
+  }
+</style>

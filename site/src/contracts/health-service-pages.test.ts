@@ -265,7 +265,7 @@ describe('The surgery type count', () => {
         .map((m) => m.name);
       expect(names, slug).toEqual(expected);
     }
-    expect(Object.values(t).join(' ')).not.toMatch(/more categories come first/);
+    expect(JSON.stringify(t)).not.toMatch(/more categories come first/);
   });
 
   it('shows the procedure count, and a plain sentence in place of a 0', () => {

@@ -1,4 +1,35 @@
 crumb_home: Home
+summary:
+  tile: 'In {period}, the median wait for {surgery} was {state_figure} in {state} and {national_figure} across Australia.'
+  hospitals: 'In {period}, the number of public hospitals in {state} with a published median wait for urgency category {number} ({short}) was {count}.'
+  procedures: 'In {period}, the number of procedures with a published median wait in {state} was {count}.'
+  specialties: 'In {period}, the number of specialties with a published median wait in {state} was {count}.'
+  against_national: 'Compared with the figure for Australia, the median wait in {state} was longer for {longer}, shorter for {shorter} and the same for {equal} of the {kinds}.'
+  hospital_wait:
+    only: 'The one published median wait was {figure}, at {name}.'
+    same: 'Each published median wait was {figure}.'
+    low_one: 'The shortest published median wait was {figure}, at {name}.'
+    low_many: 'The shortest published median wait was {figure}, at {count} hospitals.'
+    high_one: 'The longest published median wait was {figure}, at {name}.'
+    high_many: 'The longest published median wait was {figure}, at {count} hospitals.'
+  kinds:
+    procedure: procedures
+    specialty: specialties
+  detail:
+    treated: 'These {kinds} add up to {count} patients in {period}.'
+    long_none: 'In {period}, none of the {kinds} with a published share had patients waiting more than {days} days.'
+    long_some: 'In {period}, the number of {kinds} with patients waiting over {days} days was {count}.'
+    long_high: 'The highest such share was {figure}, for {name}.'
+    rise: 'The largest rise in median wait was {figure}, for {name}.'
+    fall: 'The largest fall in median wait was {figure}, for {name}.'
+    change: 'Compared with {previous}, the median wait was longer for {longer} {kinds}, shorter for {shorter} and the same for {equal}.'
+  wait:
+    only: 'The one published median wait was {figure}, for {name}.'
+    same: 'Each published median wait was {figure}.'
+    low_one: 'The shortest published median wait was {figure}, for {name}.'
+    low_many: 'The shortest published median wait was {figure}, shared by {count} of them.'
+    high_one: 'The longest published median wait was {figure}, for {name}.'
+    high_many: 'The longest published median wait was {figure}, shared by {count} of them.'
 crumb_states: States
 index_title: 'Planned surgery waiting times by state and territory: {site}'
 index_description: This page links to the planned surgery waiting times at public hospitals in each Australian state and territory. The national figures sit beside them.

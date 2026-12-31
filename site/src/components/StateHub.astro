@@ -8,6 +8,7 @@ import IndexList from './IndexList.astro';
 import LinkList from './LinkList.astro';
 import PlainTable from './PlainTable.astro';
 import SafetyBlock from './SafetyBlock.astro';
+import Summary from './Summary.astro';
 import StatTile from './StatTile.astro';
 import StatTiles from './StatTiles.astro';
 import { creditsFor, readCredits, publisherList } from '../lib/credits';
@@ -17,6 +18,7 @@ import { hospitalPath } from '../lib/hospital-page';
 import { formatCount, formatDate, formatHospitals } from '../lib/format';
 import { longWaitDays } from '../lib/dist';
 import { fill } from '../lib/slots';
+import { stateHospitalSummary, stateSurgerySummary, stateTileSummary } from '../lib/summary';
 import {
   STATES_PATH,
   headlineTiles,
@@ -38,7 +40,9 @@ import {
   procedureTable,
   urgencyLinks,
 } from '../lib/state-page';
-import { categoryStatePath } from '../lib/urgency-page';
+import { KINDS } from '../lib/surgery-page';
+import type { PageKind } from '../lib/surgery-page';
+import { categories, categoryStatePath, readCategory } from '../lib/urgency-page';
 
 interface Props {
   state: string;
@@ -51,6 +55,21 @@ const name = stateName(state);
 const file = loadState(state);
 const period = newestPeriod(file);
 const tiles = headlineTiles(file);
+const tileWords = stateTileSummary(name, tiles);
+const hospitalWords = stateHospitalSummary(
+  state,
+  name,
+  categories().map((category) => ({ category, surgery: readCategory(category) })),
+);
+const surgeryWords = (kind: PageKind): string[] =>
+  stateSurgerySummary(
+    name,
+    state,
+    kind,
+    file.surgeries.filter((s) => s.kind === kind),
+  );
+const procedureWords = surgeryWords(KINDS.procedure);
+const specialtyWords = surgeryWords(KINDS.specialty);
 const procedures = procedureTable(file);
 const specialties = specialtyTable(file);
 const hospitals = hospitalTable(state);
@@ -128,6 +147,10 @@ const crumbs = [
       <section aria-labelledby="figures-heading">
         <h2 id="figures-heading">{fill(t.figures_heading, { state: name })}</h2>
         <p>{fill(t.figures_intro, { state: name })}</p>
+        {tileWords.map((paragraph) => (
+          // eslint-disable-next-line @typescript-eslint/no-unsafe-return -- the Astro parser types JSX as error
+          <p>{paragraph}</p>
+        ))}
         <StatTiles>
           {tiles.map((tile) => (
             // eslint-disable-next-line @typescript-eslint/no-unsafe-return -- the Astro parser types JSX as error
@@ -164,6 +187,7 @@ const crumbs = [
         rows={hospitals.rows}
         {...(hospitals.span ? { span: hospitals.span } : {})}
       />
+      <Summary paragraphs={hospitalWords} />
     </section>
   )}
   {hospitals === null && (
@@ -186,6 +210,7 @@ const crumbs = [
         {columns}
         rows={procedures.rows}
       />
+      <Summary paragraphs={procedureWords} />
     </section>
   )}
 
@@ -202,6 +227,7 @@ const crumbs = [
         {columns}
         rows={specialties.rows}
       />
+      <Summary paragraphs={specialtyWords} />
     </section>
   )}
 

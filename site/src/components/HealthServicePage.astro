@@ -6,6 +6,7 @@ import Breadcrumbs from './Breadcrumbs.astro';
 import DataPassport from './DataPassport.astro';
 import LinkList from './LinkList.astro';
 import PlainTable from './PlainTable.astro';
+import Summary from './Summary.astro';
 import SafetyBlock from './SafetyBlock.astro';
 import { getHealthServiceTemplate, getSite } from '../lib/content';
 import { readHealthService } from '../lib/dist';
@@ -17,6 +18,7 @@ import {
   urgentCategory,
 } from '../lib/health-service-page';
 import { fill } from '../lib/slots';
+import { healthServiceSummary } from '../lib/summary';
 import { stateFiles, stateName, statePath } from '../lib/state-page';
 
 interface Props {
@@ -29,6 +31,7 @@ const service = readHealthService(slug);
 const network = service.display_name;
 const states = service.states.map((s) => stateName(s));
 const table = memberTable(service);
+const words = healthServiceSummary(service);
 const urgent = urgentCategory();
 const count = service.hospitals.length;
 const withPage = new Set<string>(stateFiles().map((f) => f.state));
@@ -79,6 +82,7 @@ const crumbs = [
     <div class="o-columns">
       <p>{fill(t.urgent_note, { within: urgent.within })}</p>
     </div>
+    <Summary paragraphs={words} />
   </section>
 
   <div class="o-columns">
