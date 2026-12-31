@@ -1,6 +1,7 @@
 import hashlib
 import json
 import urllib.request
+from datetime import date, timedelta
 from importlib import import_module
 from pathlib import Path
 from typing import Any
@@ -16,8 +17,9 @@ PA: Any = import_module("pyarrow")
 PQ: Any = import_module("pyarrow.parquet")
 
 SLUG = "au-myhospitals-reporting-units"
-OLD = "2026-10-27"
-NEW = "2026-11-03"
+# Read from the manifest so a moved pin needs no edit here.
+OLD = next(e.version for e in load() if e.slug == SLUG)
+NEW = (date.fromisoformat(OLD) + timedelta(days=7)).isoformat()
 
 
 def version_url(version: str) -> str:
