@@ -1102,7 +1102,10 @@ describe('Built health service pages', () => {
     );
     if (onRealDist) {
       expect(built.sort()).toEqual(
-        ['/health-service/', ...[...earlier, ...added].map((slug) => `/health-service/${slug}/`)].sort(),
+        [
+          '/health-service/',
+          ...[...earlier, ...added].map((slug) => `/health-service/${slug}/`),
+        ].sort(),
       );
     }
   });
