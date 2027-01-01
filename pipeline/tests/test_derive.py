@@ -223,12 +223,12 @@ def test_real_data_ranks_and_mesh_hold_their_rules() -> None:
     assert all(len(m.neighbours) == NEIGHBOURS for m in derived.mesh.meshes)
     assert all(n.code not in closed for m in derived.mesh.meshes for n in m.neighbours)
     assert len(derived.mesh.without_coordinates) + len(expected) == len(register.hospitals)
-    assert (len(derived.observations), len(derived.trends)) == (159_357, 68_250)
-    assert len(expected) == 691  # noqa: PLR2004
+    assert (len(derived.observations), len(derived.trends)) == (175_032, 69_963)
+    assert len(expected) == 693  # noqa: PLR2004
     assert Counter(len(m.neighbours) for m in derived.mesh.meshes) == {NEIGHBOURS: len(expected)}
-    assert Counter(m.radius_km for m in derived.mesh.meshes) == {250: 628, 500: 38, 1000: 25}
+    assert Counter(m.radius_km for m in derived.mesh.meshes) == {250: 630, 500: 38, 1000: 25}
     unlocated = set(derived.mesh.without_coordinates)
-    assert (len(unlocated), len(unlocated & closed)) == (23, 22)
+    assert (len(unlocated), len(unlocated & closed)) == (22, 22)
     waits = Counter(
         (o.table, f.status)
         for o in derived.observations
@@ -237,9 +237,9 @@ def test_real_data_ranks_and_mesh_hold_their_rules() -> None:
         if f.role is Role.MEDIAN_WAIT
     )
     for table, ranked, hidden in (
-        (Table.PROCEDURE, 6_264, 6_662),
-        (Table.SPECIALTY, 1_442, 173),
-        (Table.URGENCY, 725, 52),
+        (Table.PROCEDURE, 6_478, 6_755),
+        (Table.SPECIALTY, 1_465, 185),
+        (Table.URGENCY, 748, 44),
     ):
         assert waits[table, RankStatus.RANKED] == ranked
         assert waits[table, RankStatus.NOT_PUBLISHED] == hidden

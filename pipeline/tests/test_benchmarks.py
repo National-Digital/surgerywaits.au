@@ -52,9 +52,9 @@ REGISTER = Register(
     (),
 )
 # Counts of benchmark rows and of newest-period figures at the pinned versions.
-PINNED_ROWS = {Table.URGENCY: (0, 0), Table.PROCEDURE: (1438, 9699), Table.SPECIALTY: (163, 1251)}
-PINNED_CURRENT = {"procedure": (453, 2802), "specialty": (36, 279), "urgency": (0, 0)}
-PINNED_REASONS = {"not_published_by_aihw": 968, "too_few_patients": 92}
+PINNED_ROWS = {Table.URGENCY: (0, 0), Table.PROCEDURE: (1590, 10714), Table.SPECIALTY: (175, 1344)}
+PINNED_CURRENT = {"procedure": (453, 3021), "specialty": (36, 279), "urgency": (0, 0)}
+PINNED_REASONS = {"not_published_by_aihw": 1092, "too_few_patients": 106}
 
 
 def _row(level: str = "State", scope: str = "NSW", **changes: object) -> Row:

@@ -321,7 +321,7 @@ describe('State pages', () => {
     const overlay = html.split('id="qld-heading"')[1]?.split('</section>')[0] ?? '';
     expect(overlay).not.toContain('c-table__rank');
     expect(overlay).not.toMatch(/Rank \d|nationally/);
-    expect(overlay).toMatch(/July to September 2025, released \d{1,2} \w+ \d{4}/);
+    expect(overlay).toMatch(/April to June 2026, released \d{1,2} \w+ \d{4}/);
     // The national tables sit before it, and none of them holds a Queensland Health figure.
     const national = html.split('id="qld-heading"')[0] ?? '';
     expect(national).not.toContain('id="qld-caption"');
@@ -401,7 +401,7 @@ describe('Urgency pages', () => {
     const points = (a: number, b: number): never =>
       [
         [2022, a, null],
-        [2024, b, 0.01],
+        [Number(surgery.period.slice(0, 4)), b, 0.01],
       ] as never;
     surgery.benchmarks.trends = [
       {

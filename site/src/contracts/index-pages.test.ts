@@ -114,7 +114,7 @@ describe('Hospitals index', () => {
       const earlier = procedures.length - current;
       const now =
         current === 0
-          ? 'not reported for this period'
+          ? 'Not reported for this period'
           : `${String(current)} surgery ${current === 1 ? 'type' : 'types'} this period`;
       const before =
         earlier === 0
@@ -128,7 +128,7 @@ describe('Hospitals index', () => {
       (n) => !n.startsWith(ht.names_label),
     );
     expect(shown.sort()).toEqual(expected.sort());
-    expect(expected.some((n) => n.startsWith('not reported'))).toBe(true);
+    expect(expected.some((n) => n.startsWith('Not reported'))).toBe(true);
     expect(expected.some((n) => n.includes(', '))).toBe(true);
   });
 

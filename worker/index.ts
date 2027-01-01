@@ -3,7 +3,9 @@ import { handleCard, handleMcp, MCP_CARD_PATH, MCP_PATH, releaseHeader } from '.
 import { redirectFor, redirects } from './redirects';
 import type { RedirectTable } from './redirects';
 import {
+  isTwinPath,
   prefersMarkdown,
+  TWIN_EXTENSION,
   TWIN_REDIRECT_STATUS,
   twinAddressFor,
   twinPathOf,
@@ -68,6 +70,15 @@ async function negotiated(request: Request, env: Env, url: URL): Promise<Respons
   return response;
 }
 
+// The Markdown twin of a redirected page leads to the twin of its target.
+function twinRedirectFor(pathname: string, table: RedirectTable): string | undefined {
+  if (!isTwinPath(pathname)) {
+    return undefined;
+  }
+  const page = redirectFor(pathname.slice(0, -TWIN_EXTENSION.length), table);
+  return page === undefined ? undefined : twinPathOf(page.split('#')[0] ?? page);
+}
+
 // The redirect keeps the query of the request.
 function withLocation(url: URL, pathname: string): string {
   const location = withPathname(url, pathname);
@@ -120,7 +131,7 @@ async function route(
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     return methodNotAllowed(url.pathname);
   }
-  const target = redirectFor(url.pathname, table);
+  const target = redirectFor(url.pathname, table) ?? twinRedirectFor(url.pathname, table);
   if (target !== undefined) {
     const location = new URL(target, url);
     location.search = url.search;

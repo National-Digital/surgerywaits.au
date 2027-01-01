@@ -2,7 +2,7 @@ name: Data refresh
 
 # Daily. Asks publicdata.au's versions endpoint for each pinned dataset, and when a newer version
 # exists pins it with the sha256 of the file served, then pulls every file again to verify the pins,
-# rebuilds and opens or updates one pull request with the new data/manifest.json. The job that
+# rebuilds and opens or updates one pull request with the new data/manifest.json and any new redirects. The job that
 # builds holds no write token. The job that pushes runs no repository code.
 on:
   schedule:
@@ -67,6 +67,9 @@ jobs:
         run: npm ci --ignore-scripts --no-audit --no-fund
       - if: steps.moved.outputs.changed == 'true'
         run: npm run build
+      # An address the new data no longer builds gets a redirect, which goes in the pull request.
+      - if: steps.moved.outputs.changed == 'true'
+        run: npm run addresses -- site/dist --write
       - if: steps.moved.outputs.changed == 'true'
         run: npx vitest run site/src/contracts/built-pages.test.ts site/src/contracts/sitemaps.test.ts site/src/contracts/redirects.test.ts site/src/contracts/data-api.test.ts site/src/contracts/surfaces.test.ts site/src/contracts/json-ld.test.ts site/src/contracts/mcp-built.test.ts
         env:
@@ -85,7 +88,7 @@ jobs:
       - if: steps.moved.outputs.changed == 'true'
         run: |
           mkdir -p "$RUNNER_TEMP/handoff"
-          cp data/manifest.json "$RUNNER_TEMP/summary.md" "$RUNNER_TEMP/handoff/"
+          cp data/manifest.json data/addresses.txt data/redirects.json "$RUNNER_TEMP/summary.md" "$RUNNER_TEMP/handoff/"
       - if: steps.moved.outputs.changed == 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -129,7 +132,7 @@ jobs:
           APP_LOGIN: ${{ vars.REFRESH_APP_LOGIN }}
         run: |
           set -eu
-          cp "$HANDOFF/manifest.json" data/manifest.json
+          cp "$HANDOFF/manifest.json" "$HANDOFF/addresses.txt" "$HANDOFF/redirects.json" data/
           {
             echo "This moves each pinned publicdata.au dataset below to the newest version the versions endpoint lists."
             echo "Each pin holds the sha256 of the file served, and a second download checked it before the build."
@@ -140,7 +143,7 @@ jobs:
           git config user.name "$APP_LOGIN"
           git config user.email "$id+$APP_LOGIN@users.noreply.github.com"
           git switch -c "$BRANCH"
-          git add data/manifest.json
+          git add data/manifest.json data/addresses.txt data/redirects.json
           git commit -s -m "data: move pinned publicdata.au versions" -m "$(cat "$RUNNER_TEMP/body.md")"
           auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
           git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" push --force origin "HEAD:refs/heads/$BRANCH"

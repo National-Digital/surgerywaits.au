@@ -302,13 +302,10 @@ def test_a_network_that_shares_a_hospitals_name_is_not_joined_as_a_hospital() ->
 
 
 def test_a_hospital_published_under_old_and_new_names_joins_to_two_codes() -> None:
-    register = _fixture_register()
-    codes = {h.name: h.code for h in register.hospitals}
-    old, new = codes[OLD_NAME], codes["North Canberra Hospital"]
-    assert old != new
-    for result in _fixture_tables().values():
-        names = {o.code: o.published_name for o in result.observations if o.code in {old, new}}
-        assert names == {old: OLD_NAME, new: "North Canberra Hospital"}
+    new = "North Canberra Hospital"
+    register = _register(_hospital("H1", OLD_NAME), _hospital("H2", new))
+    result = build([_row(OLD_NAME), _row(new)], Table.URGENCY, register)
+    assert {o.code: o.published_name for o in result.observations} == {"H1": OLD_NAME, "H2": new}
 
 
 def test_a_hospital_with_a_shared_alias_joins_by_its_own_name() -> None:
@@ -346,16 +343,16 @@ def test_the_pinned_releases_join_in_full() -> None:
     catalogue = load_catalogue(catalogue_file)
     results = {t: load(pinned(s)[0], t, register) for t, s in SLUGS.items()}
     expected = {
-        Table.URGENCY: (10620, 3, (("Local Hospital Network", 1539),)),
+        Table.URGENCY: (11412, 3, (("Local Hospital Network", 1773),)),
         Table.PROCEDURE: (
-            126911,
+            140144,
             151,
-            (("Local Hospital Network", 45881), ("National", 1438), ("State", 9699)),
+            (("Local Hospital Network", 52685), ("National", 1590), ("State", 10714)),
         ),
         Table.SPECIALTY: (
-            21826,
+            23476,
             12,
-            (("Local Hospital Network", 4662), ("National", 163), ("State", 1251)),
+            (("Local Hospital Network", 5362), ("National", 175), ("State", 1344)),
         ),
     }
     names = {c.name for c in catalogue.categories}
@@ -368,8 +365,8 @@ def test_the_pinned_releases_join_in_full() -> None:
         }
         assert len({o.category for o in result.observations}) == categories
         assert {o.category for o in result.observations} <= names
-        assert len({o.code for o in result.observations}) == 293  # noqa: PLR2004
-        assert len({o.period for o in result.observations}) == 14  # noqa: PLR2004
+        assert len({o.code for o in result.observations}) == 300  # noqa: PLR2004
+        assert len({o.period for o in result.observations}) == 15  # noqa: PLR2004
         assert Counter(o.matched_by for o in result.observations) == {"name": count}
         assert {c.marker for o in result.observations for c in o.cells if c.marker} == {
             "<5",

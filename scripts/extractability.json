@@ -358,14 +358,16 @@
       "template": "health service",
       "field": "release date",
       "extractor": "readability",
-      "reason": "Readability returns the largest table on the page and leaves out the headings, text and other rows around it. The page keeps every table row, so this stays until the tables or Readability's choice of block change.",
+      "fixtureOnly": true,
+      "reason": "Readability returns the largest table on some fixture pages and leaves out the text around it. The real build keeps this field, so strict mode ignores this exception.",
       "maxPages": 21
     },
     {
       "template": "health service",
       "field": "table row",
       "extractor": "readability",
-      "reason": "Readability returns the largest table on the page and leaves out the headings, text and other rows around it. The page keeps every table row, so this stays until the tables or Readability's choice of block change.",
+      "fixtureOnly": true,
+      "reason": "Readability returns the largest table on some fixture pages and leaves out the text around it. The real build keeps this field, so strict mode ignores this exception.",
       "maxPages": 21
     },
     {

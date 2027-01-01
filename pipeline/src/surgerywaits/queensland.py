@@ -53,6 +53,8 @@ class Override:
 # Only facilities whose name no rule reaches, or reaches ambiguously, are listed. Each names both
 # sides as published, so a rename on either side stops the build until a person has looked.
 OVERRIDES: Mapping[str, Override] = {
+    # Published as "Mater Adult" under this code up to September 2025.
+    "1": Override("Mater Brisbane", "H0385", "Mater Adult Hospital"),
     # The register writes the full name of the Jubilee hospital.
     "22": Override("Queen Elizabeth II", "H0394", "Queen Elizabeth II Jubilee Hospital"),
     # The release abbreviates and misspells "Rehabilitation".
@@ -65,6 +67,8 @@ OVERRIDES: Mapping[str, Override] = {
     "120": Override("St George", "H0450", "St George Hospital Qld"),
     # "Townsville" is also an alias of the Kirwan Rehabilitation Unit.
     "200": Override("Townsville", "H0489", "Townsville University Hospital"),
+    # The register puts "Hospital" inside the name.
+    "35": Override("Mater Springfield", "H1068", "Mater Hospital Springfield"),
 }
 
 

@@ -516,7 +516,7 @@ def test_the_real_dist_builds_twice_to_the_same_checksums_and_reports_its_size(
     record_property("trend_bytes", trends)
     index = json.loads(files["index.json"])
     assert index["counts"]["files"] == len(files) - 1
-    assert index["counts"]["hospitals_with_figures"] == 293  # noqa: PLR2004
+    assert index["counts"]["hospitals_with_figures"] == 300  # noqa: PLR2004
     assert len(re.findall(r"\n", files[SUMS].decode())) == len(files) - 1
     # A static site holds a few hundred to a few thousand files, none of them large.
     assert len(files) < 2000  # noqa: PLR2004

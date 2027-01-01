@@ -82,7 +82,7 @@ browsers('The compare tool', () => {
     { timeout: T },
     async () => {
       const page = await up(browser).newPage();
-      await compare(page, 'acl', 'Armidale');
+      await compare(page, 'hysterectomy', 'Armidale');
       const card = page.locator(`${RESULTS} li`, { hasText: 'Armidale Hospital' }).first();
       const text = await card.innerText();
       expect(text).toContain(
@@ -323,7 +323,7 @@ browsers('The compare tool', () => {
 
   it('prints the note on a withheld rank', { timeout: T }, async () => {
     const page = await up(browser).newPage();
-    await compare(page, 'acl', 'Armidale');
+    await compare(page, 'hysterectomy', 'Armidale');
     await page.emulateMedia({ media: 'print' });
     const note = page.locator('.c-result__note--withheld').first();
     expect(await note.isVisible()).toBe(true);

@@ -178,6 +178,8 @@ function absoluteTypeSizes(sources: string[]): string[] {
 
 // Data comes from the pinned manifest and never sits in git; the pipeline's test inputs are the one exception.
 const DATA_FILES = new Set([
+  // The addresses the site has published, which the redirects are made from.
+  'data/addresses.txt',
   'data/manifest.json',
   'data/redirects.json',
   'data/redirects.schema.json',

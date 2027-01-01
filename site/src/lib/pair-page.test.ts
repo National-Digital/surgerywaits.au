@@ -20,8 +20,13 @@ const EARLIER_INDEXABLE = [
   '/hospital/armidale-hospital/carpal-tunnel-surgery/',
   '/hospital/armidale-hospital/cataract-surgery/',
 ];
-// Pages the earlier site built and asked search engines to skip.
+// Pages with no published median in this release or the one before, which search engines skip.
 const EARLIER_THIN = [
+  '/hospital/armidale-hospital/cystectomy/',
+  '/hospital/wollongong-hospital/blepharoplasty/',
+];
+// Skipped by the earlier site, and indexed once the 2025–26 release published their medians.
+const NOW_PUBLISHED = [
   '/hospital/armidale-hospital/acl-reconstruction/',
   '/hospital/wollongong-hospital/arthrodesis/',
 ];
@@ -42,7 +47,7 @@ describe('Pair addresses', () => {
   it('include every address the earlier site built, thin or not, and no duplicates', () => {
     const paths = all();
     expect(new Set(paths).size).toBe(paths.length);
-    for (const address of [...EARLIER_INDEXABLE, ...EARLIER_THIN]) {
+    for (const address of [...EARLIER_INDEXABLE, ...EARLIER_THIN, ...NOW_PUBLISHED]) {
       expect(paths).toContain(address);
     }
   });
@@ -63,6 +68,9 @@ describe('The thin-page rule', () => {
     }
     for (const address of EARLIER_THIN) {
       expect(thinPairPaths()).toContain(address);
+    }
+    for (const address of NOW_PUBLISHED) {
+      expect(indexablePairPaths()).toContain(address);
     }
   });
 

@@ -35,6 +35,29 @@ const slotted = (...names: string[]): z.ZodString => {
   });
 };
 
+// The sentences that state the lowest and highest of a set of figures, ties included.
+const rangeText = z.strictObject({
+  only: slotted('figure', 'name'),
+  same: slotted('figure'),
+  low_one: slotted('figure', 'name'),
+  low_many: slotted('figure', 'count'),
+  high_one: slotted('figure', 'name'),
+  high_many: slotted('figure', 'count'),
+});
+
+// The volume, long waits and change over the year for the surgeries of one table.
+const kindWords = z.strictObject({ procedure: text, specialty: text });
+
+const detailText = z.strictObject({
+  treated: slotted('period', 'kinds', 'count'),
+  long_none: slotted('period', 'kinds', 'days'),
+  long_some: slotted('period', 'kinds', 'days', 'count'),
+  long_high: slotted('figure', 'name'),
+  rise: slotted('figure', 'name'),
+  fall: slotted('figure', 'name'),
+  change: slotted('previous', 'kinds', 'longer', 'shorter', 'equal'),
+});
+
 export const labelsSchema = z.strictObject({
   skip_link: text,
   nav_site: text,
@@ -136,6 +159,17 @@ const states = z.strictObject({
 });
 
 export const hospitalTemplateSchema = z.strictObject({
+  summary: z.strictObject({
+    median: slotted('number', 'period', 'release', 'figure'),
+    previous: slotted('period', 'number', 'figure'),
+    on_time: slotted('period', 'number', 'within', 'figure'),
+    procedures: slotted('period', 'release', 'total', 'published'),
+    specialties: slotted('period', 'release', 'total', 'published'),
+    wait: rangeText,
+    detail: detailText,
+    earlier: slotted('kinds', 'count'),
+    kinds: kindWords,
+  }),
   title: slotted('hospital', 'site'),
   title_closed: slotted('hospital', 'site'),
   description: slotted('hospital', 'state', 'period'),
@@ -299,6 +333,17 @@ export const hospitalsIndexSchema = z.strictObject({
 });
 
 export const stateTemplateSchema = z.strictObject({
+  summary: z.strictObject({
+    tile: slotted('period', 'release', 'surgery', 'state_figure', 'state', 'national_figure'),
+    hospitals: slotted('period', 'release', 'state', 'number', 'short', 'count'),
+    procedures: slotted('period', 'release', 'state', 'count'),
+    specialties: slotted('period', 'release', 'state', 'count'),
+    against_national: slotted('state', 'kinds', 'longer', 'shorter', 'equal'),
+    hospital_wait: rangeText,
+    wait: rangeText,
+    kinds: kindWords,
+    detail: detailText,
+  }),
   crumb_home: text,
   crumb_states: text,
   index_title: slotted('site'),
@@ -356,6 +401,13 @@ export const stateTemplateSchema = z.strictObject({
 });
 
 export const healthServiceTemplateSchema = z.strictObject({
+  summary: z.strictObject({
+    published: slotted('period', 'release', 'count'),
+    share: rangeText,
+    withheld: slotted('period', 'count'),
+    reported: slotted('period', 'count'),
+    most_types: slotted('figure', 'name'),
+  }),
   crumb_home: text,
   crumb_index: text,
   title: slotted('network', 'site'),
@@ -406,6 +458,13 @@ export const healthServiceTemplateSchema = z.strictObject({
 });
 
 export const urgencyTemplateSchema = z.strictObject({
+  summary: z.strictObject({
+    published: slotted('period', 'release', 'state', 'number', 'within', 'count'),
+    share: rangeText,
+    wait: rangeText,
+    volume: slotted('period', 'count'),
+    withheld: slotted('period', 'count'),
+  }),
   categories: z
     .array(
       z.strictObject({

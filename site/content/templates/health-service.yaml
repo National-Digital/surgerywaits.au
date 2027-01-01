@@ -1,4 +1,16 @@
 crumb_home: Home
+summary:
+  published: 'In {period}, released {release}, the number of these hospitals with a published share of urgent patients treated on time was {count}.'
+  share:
+    only: 'The one published share was {figure}, at {name}.'
+    same: 'Each published share was {figure}.'
+    low_one: 'The lowest published share was {figure}, at {name}.'
+    low_many: 'The lowest published share was {figure}, at {count} hospitals.'
+    high_one: 'The highest published share was {figure}, at {name}.'
+    high_many: 'The highest published share was {figure}, at {count} hospitals.'
+  withheld: 'The number of these hospitals with no published share for {period} is {count}.'
+  reported: 'The number of these hospitals that reported a procedure for {period} is {count}.'
+  most_types: 'The highest number of procedures reported by one hospital was {figure}, at {name}.'
 crumb_index: Health services
 title: '{network} planned surgery waiting times: {site}'
 description: 'This page lists the public hospitals of {network} in {states} that report planned surgery waiting times. It shows how many surgery types each hospital reported and how often it treated urgent patients on time.'

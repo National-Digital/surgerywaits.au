@@ -147,9 +147,9 @@ KEYS = (
 def test_the_pinned_releases_pass_suppression_in_full() -> None:
     register = load_register(*pinned(*REGISTER_SLUGS))
     expected = {
-        Table.URGENCY: (49891, 269, 736, 1004, 1200),
-        Table.PROCEDURE: (405665, 43562, 31, 162690, 22607),
-        Table.SPECIALTY: (71381, 1362, 12, 7127, 29248),
+        Table.URGENCY: (53635, 292, 763, 1074, 1296),
+        Table.PROCEDURE: (446877, 48357, 40, 180060, 25386),
+        Table.SPECIALTY: (75669, 1479, 14, 7670, 32548),
     }
     for table, slug in SLUGS.items():
         counts = dict(suppress(load(pinned(slug)[0], table, register)).counts)
@@ -160,8 +160,8 @@ def test_the_pinned_queensland_releases_map_in_full() -> None:
     slugs = ("qld-elective-surgery-by-category", "qld-elective-surgery-by-specialty")
     files = dict(zip(slugs, pinned(*slugs), strict=True))
     expected = (
-        {"published": 1762, "not_given_by_queensland_health": 38},
-        {"published": 2634, "not_given_by_queensland_health": 90, "not_reported_by_source": 3},
+        {"published": 1827, "not_given_by_queensland_health": 37, "not_reported_by_source": 8},
+        {"published": 2759, "not_given_by_queensland_health": 112, "not_reported_by_source": 18},
     )
     for slug, want in zip(slugs, expected, strict=True):
         counts = Counter(

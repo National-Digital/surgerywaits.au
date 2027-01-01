@@ -47,9 +47,9 @@ describe('surgerywaits_get_wait', () => {
     expect(answer.scope).toBe('national');
     expect(answer.median_wait).toMatchObject({
       status: 'published',
-      value: 106,
-      period: '2024–25',
-      release: '2026-08-19',
+      value: 90,
+      period: '2025–26',
+      release: '2026-12-09',
     });
     expect(answer.source.credits.length).toBeGreaterThan(0);
   });
@@ -58,7 +58,7 @@ describe('surgerywaits_get_wait', () => {
     for (const state of ['nsw', 'NSW', 'New South Wales']) {
       const answer = await getWait(read, { procedure: CATARACT, state });
       expect(answer).toMatchObject({ scope: 'state', state: 'NSW' });
-      expect(answer.median_wait).toMatchObject({ status: 'published', value: 268 });
+      expect(answer.median_wait).toMatchObject({ status: 'published', value: 110 });
     }
   });
 
@@ -78,8 +78,8 @@ describe('surgerywaits_get_wait', () => {
       reason: 'not_published_by_aihw',
       display:
         'not published: the Australian Institute of Health and Welfare did not publish a figure',
-      period: '2024–25',
-      release: '2026-08-19',
+      period: '2025–26',
+      release: '2026-12-09',
     });
     expect(JSON.stringify(answer.median_wait)).not.toMatch(/"value":\s*\d/u);
   });
@@ -117,12 +117,12 @@ describe('surgerywaits_compare_hospitals', () => {
     });
     expect(answer.from).toEqual({ locality: 'Armidale', state: 'NSW' });
     expect(answer.ranked.map((row) => row.name)).toEqual([
-      'Armidale Hospital',
       'Wollongong Hospital',
+      'Armidale Hospital',
     ]);
     expect(answer.ranked.map((row) => row.rank)).toEqual([1, 2]);
-    expect(answer.ranked[0]?.distance_km).toBeLessThan(5);
-    expect(answer.ranked[1]?.distance_km).toBeGreaterThan(90);
+    expect(answer.ranked[0]?.distance_km).toBeGreaterThan(90);
+    expect(answer.ranked[1]?.distance_km).toBeLessThan(5);
   });
 
   it('lists a withheld figure apart, without a rank or a number', async () => {

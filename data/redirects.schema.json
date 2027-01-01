@@ -22,14 +22,14 @@
   },
   "$defs": {
     "path": {
-      "description": "An absolute page path that starts and ends with a slash.",
+      "description": "An absolute page path that starts and ends with a slash, or a data file under /data-api/.",
       "type": "string",
-      "pattern": "^/([a-z0-9._-]+/)*$"
+      "pattern": "^(/([a-z0-9._-]+/)*|/data-api/([a-z0-9-]+/)+[a-z0-9-]+\\.json)$"
     },
     "target": {
-      "description": "An absolute page path that starts and ends with a slash, with an optional fragment that names an element on that page.",
+      "description": "An absolute page path that starts and ends with a slash, with an optional fragment that names an element on that page, or a data file under /data-api/.",
       "type": "string",
-      "pattern": "^/([a-z0-9._-]+/)*(#[a-z][a-z0-9_-]*)?$"
+      "pattern": "^(/([a-z0-9._-]+/)*(#[a-z][a-z0-9_-]*)?|/data-api/([a-z0-9-]+/)+[a-z0-9-]+\\.json)$"
     }
   }
 }
