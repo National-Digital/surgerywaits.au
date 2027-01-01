@@ -1,6 +1,6 @@
 crumb_home: Home
 summary:
-  published: 'In {period}, the number of these hospitals with a published share of urgent patients treated on time was {count}.'
+  published: 'In {period}, released {release}, the number of these hospitals with a published share of urgent patients treated on time was {count}.'
   share:
     only: 'The one published share was {figure}, at {name}.'
     same: 'Each published share was {figure}.'

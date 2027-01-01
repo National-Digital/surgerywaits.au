@@ -160,11 +160,11 @@ const states = z.strictObject({
 
 export const hospitalTemplateSchema = z.strictObject({
   summary: z.strictObject({
-    median: slotted('period', 'hospital', 'number', 'short', 'figure'),
+    median: slotted('number', 'period', 'release', 'figure'),
     previous: slotted('period', 'number', 'figure'),
     on_time: slotted('period', 'number', 'within', 'figure'),
-    procedures: slotted('hospital', 'period', 'total', 'published'),
-    specialties: slotted('hospital', 'period', 'total', 'published'),
+    procedures: slotted('period', 'release', 'total', 'published'),
+    specialties: slotted('period', 'release', 'total', 'published'),
     wait: rangeText,
     detail: detailText,
     earlier: slotted('kinds', 'count'),
@@ -334,10 +334,10 @@ export const hospitalsIndexSchema = z.strictObject({
 
 export const stateTemplateSchema = z.strictObject({
   summary: z.strictObject({
-    tile: slotted('period', 'surgery', 'state_figure', 'state', 'national_figure'),
-    hospitals: slotted('period', 'state', 'number', 'short', 'count'),
-    procedures: slotted('period', 'state', 'count'),
-    specialties: slotted('period', 'state', 'count'),
+    tile: slotted('period', 'release', 'surgery', 'state_figure', 'state', 'national_figure'),
+    hospitals: slotted('period', 'release', 'state', 'number', 'short', 'count'),
+    procedures: slotted('period', 'release', 'state', 'count'),
+    specialties: slotted('period', 'release', 'state', 'count'),
     against_national: slotted('state', 'kinds', 'longer', 'shorter', 'equal'),
     hospital_wait: rangeText,
     wait: rangeText,
@@ -402,7 +402,7 @@ export const stateTemplateSchema = z.strictObject({
 
 export const healthServiceTemplateSchema = z.strictObject({
   summary: z.strictObject({
-    published: slotted('period', 'count'),
+    published: slotted('period', 'release', 'count'),
     share: rangeText,
     withheld: slotted('period', 'count'),
     reported: slotted('period', 'count'),
@@ -459,7 +459,7 @@ export const healthServiceTemplateSchema = z.strictObject({
 
 export const urgencyTemplateSchema = z.strictObject({
   summary: z.strictObject({
-    published: slotted('period', 'state', 'number', 'within', 'count'),
+    published: slotted('period', 'release', 'state', 'number', 'within', 'count'),
     share: rangeText,
     wait: rangeText,
     volume: slotted('period', 'count'),

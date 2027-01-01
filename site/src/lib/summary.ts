@@ -9,6 +9,7 @@ import { longWaitDays, readSurgery } from './dist';
 import type { HealthService, Surgery, SurgeryRow } from './dist';
 import {
   formatCount,
+  formatDate,
   formatFigure,
   formatMeasure,
   formatPeriod,
@@ -160,14 +161,13 @@ export function hospitalUrgencySummary(
     if (words === undefined || median === undefined) {
       return [];
     }
-    const { number, short, within } = words;
+    const { number, within } = words;
     const period = formatPeriod(median.figure.period);
     const sentences = [
       fill(t.median, {
-        period,
-        hospital: data.hospital.name,
         number: String(number),
-        short,
+        period,
+        release: formatDate(median.figure.release),
         figure: formatFigure('median_wait', median.figure),
       }),
     ];
@@ -216,8 +216,8 @@ export function hospitalSurgerySummary(
     const items = current.flatMap((s) => published(s.name, s.measures.median_wait?.figure));
     paragraphs.push(
       fill(kind === 'procedure' ? t.procedures : t.specialties, {
-        hospital: data.hospital.name,
         period,
+        release: formatDate(first.release),
         total: formatCount(current.length),
         published: formatCount(items.length),
       }),
@@ -253,6 +253,7 @@ export function stateTileSummary(state: string, tiles: readonly HeadlineTile[]):
   return tiles.map((tile) =>
     fill(t.tile, {
       period: formatPeriod(tile.state.period),
+      release: formatDate(tile.state.release),
       surgery: tile.surgery,
       state,
       state_figure: formatFigure('median_wait', tile.state),
@@ -275,6 +276,7 @@ export function stateHospitalSummary(
     return [
       fill(t.hospitals, {
         period: formatPeriod(surgery.period),
+        release: formatDate(surgery.release),
         state,
         number: String(category.number),
         short: category.short,
@@ -289,6 +291,7 @@ interface StateRow {
   slug: string;
   name: string;
   period: string;
+  release: string;
   measures: Partial<Record<Role, Figure>>;
   national: Partial<Record<Role, Figure>> | null;
 }
@@ -331,6 +334,7 @@ export function stateSurgerySummary(
   return [
     fill(kind === 'procedure' ? t.procedures : t.specialties, {
       period: formatPeriod(newest),
+      release: formatDate(current[0]?.release ?? ''),
       state,
       count: formatCount(items.length),
     }),
@@ -376,6 +380,7 @@ export function urgencyStateSummary(
   return [
     fill(t.published, {
       period,
+      release: formatDate(surgery.release),
       state,
       number: String(category.number),
       within: category.within,
@@ -390,15 +395,16 @@ export function urgencyStateSummary(
 
 export function healthServiceSummary(service: HealthService): string[] {
   const t = getHealthServiceTemplate().summary;
-  const newest = service.hospitals
-    .flatMap((member) =>
-      member.urgent_on_time.period === null ? [] : [member.urgent_on_time.period],
+  const latest = service.hospitals
+    .flatMap(({ urgent_on_time: u }) =>
+      u.period === null || u.release === null ? [] : [{ period: u.period, release: u.release }],
     )
-    .sort()
+    .sort((a, b) => a.period.localeCompare(b.period))
     .at(-1);
-  if (newest === undefined) {
+  if (latest === undefined) {
     return [];
   }
+  const newest = latest.period;
   const period = formatPeriod(newest);
   const items = service.hospitals.flatMap((member) => {
     const urgent = member.urgent_on_time;
@@ -412,7 +418,11 @@ export function healthServiceSummary(service: HealthService): string[] {
     .sort((a, b) => b.value - a.value || a.name.localeCompare(b.name, 'en-AU'));
   const [most] = types;
   return [
-    fill(t.published, { period, count: formatCount(items.length) }),
+    fill(t.published, {
+      period,
+      release: formatDate(latest.release),
+      count: formatCount(items.length),
+    }),
     ...rangeSentences(items, share, t.share),
     fill(t.withheld, { period, count: formatCount(service.hospitals.length - items.length) }),
     fill(t.reported, { period, count: formatCount(types.length) }),

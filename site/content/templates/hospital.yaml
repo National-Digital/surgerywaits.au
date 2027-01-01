@@ -4,11 +4,11 @@ description: 'Planned surgery waiting times at {hospital}, a public hospital in 
 description_closed: '{hospital} has closed. This page keeps its past planned surgery waiting times and lists the open public hospitals nearby.'
 crumb_home: Home
 summary:
-  median: 'In {period}, the median wait at {hospital} for urgency category {number} ({short}) was {figure}.'
+  median: 'The median wait for urgency category {number} in {period}, released {release}, was {figure}.'
   previous: 'In {period}, the category {number} median was {figure}.'
   on_time: 'In {period}, the share of category {number} patients treated within {within} was {figure}.'
-  procedures: 'The number of procedures {hospital} reported for {period} is {total}. The number with a published median wait is {published}.'
-  specialties: 'The number of specialties {hospital} reported for {period} is {total}. The number with a published median wait is {published}.'
+  procedures: 'The number of procedures reported for {period}, released {release}, is {total}. The number with a published median wait is {published}.'
+  specialties: 'The number of specialties reported for {period}, released {release}, is {total}. The number with a published median wait is {published}.'
   kinds:
     procedure: procedures
     specialty: specialties

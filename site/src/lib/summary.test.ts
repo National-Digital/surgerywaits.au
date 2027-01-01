@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { getHospitalTemplate } from './content';
 import { readHealthService, readState } from './dist';
-import { formatMeasure } from './format';
+import { formatDate, formatMeasure } from './format';
 import { loadHospital } from './hospital-page';
 import {
   healthServiceSummary,
@@ -52,7 +52,7 @@ describe('page summaries on the fixture dist', () => {
     const current = data.hospital.surgeries.filter((s) => s.kind === KINDS.procedure && !s.stale);
     const published = current.filter((s) => s.measures.median_wait?.figure.state === 'published');
     expect(hospitalSurgerySummary(data, KINDS.procedure)[0]).toBe(
-      `The number of procedures Wollongong Hospital reported for 2025–26 is ${String(current.length)}. ` +
+      `The number of procedures reported for 2025–26, released ${formatDate(current[0]?.measures.median_wait?.figure.release ?? '')}, is ${String(current.length)}. ` +
         `The number with a published median wait is ${String(published.length)}.`,
     );
   });
@@ -78,6 +78,8 @@ describe('page summaries on the fixture dist', () => {
       ...healthServiceSummary(readHealthService('western-nsw')),
     ];
     expect(all.length).toBeGreaterThan(8);
+    // Each block with a current figure says when it was released; Bulli has only earlier rows.
+    expect(all.filter((sentence) => /released \d{1,2} \w+ \d{4}/u.test(sentence))).toHaveLength(3);
     for (const sentence of all) {
       expect(sentence).toMatch(/^[A-Z].*\.$/u);
       expect(sentence).not.toMatch(/[{}]|undefined|NaN/u);
