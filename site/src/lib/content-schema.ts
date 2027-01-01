@@ -162,7 +162,7 @@ export const hospitalTemplateSchema = z.strictObject({
   summary: z.strictObject({
     median: slotted('period', 'hospital', 'number', 'short', 'figure'),
     previous: slotted('period', 'number', 'figure'),
-    on_time: slotted('period', 'within', 'figure'),
+    on_time: slotted('period', 'number', 'within', 'figure'),
     procedures: slotted('hospital', 'period', 'total', 'published'),
     specialties: slotted('hospital', 'period', 'total', 'published'),
     wait: rangeText,

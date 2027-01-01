@@ -192,6 +192,7 @@ export function hospitalUrgencySummary(
         : [
             fill(t.on_time, {
               period: formatPeriod(onTime.figure.period),
+              number: String(number),
               within,
               figure: formatFigure('on_time', onTime.figure),
             }),

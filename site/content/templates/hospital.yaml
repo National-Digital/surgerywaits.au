@@ -6,7 +6,7 @@ crumb_home: Home
 summary:
   median: 'In {period}, the median wait at {hospital} for urgency category {number} ({short}) was {figure}.'
   previous: 'In {period}, the category {number} median was {figure}.'
-  on_time: 'In {period}, the share of those patients treated within {within} was {figure}.'
+  on_time: 'In {period}, the share of category {number} patients treated within {within} was {figure}.'
   procedures: 'The number of procedures {hospital} reported for {period} is {total}. The number with a published median wait is {published}.'
   specialties: 'The number of specialties {hospital} reported for {period} is {total}. The number with a published median wait is {published}.'
   kinds:
