@@ -108,6 +108,7 @@
       "name": "surgery hub",
       "floor": 76,
       "path": "/surgery/*/",
+      "everyPage": true,
       "archiveFloor": 90,
       "reason": "The previous site held this template to 90. A long table on the page lowers what one extractor returns, and closing the gap means removing rows from the table.",
       "pageFloor": 54
@@ -116,6 +117,7 @@
       "name": "surgery state",
       "floor": 87,
       "path": "/surgery/*/*/",
+      "everyPage": true,
       "archiveFloor": 90,
       "reason": "The previous site held this template to 90. A long table on the page lowers what one extractor returns, and closing the gap means removing rows from the table.",
       "pageFloor": 53
