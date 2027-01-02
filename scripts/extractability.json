@@ -87,6 +87,7 @@
       "name": "hospital hub",
       "floor": 79,
       "path": "/hospital/*/",
+      "everyPage": true,
       "archiveFloor": 90,
       "reason": "The previous site held this template to 90. A long table on the page lowers what one extractor returns, and closing the gap means removing rows from the table.",
       "pageFloor": 63
@@ -180,6 +181,7 @@
       "name": "urgency state",
       "floor": 89,
       "path": "/urgency/*/*/",
+      "everyPage": true,
       "pageFloor": 45,
       "archiveFloor": 90,
       "reason": "The previous site held this template to 90. A long table on the page lowers what one extractor returns, and closing the gap means removing rows from the table."
@@ -234,6 +236,7 @@
       "name": "health service",
       "floor": 84,
       "path": "/health-service/*/",
+      "everyPage": true,
       "archiveFloor": 90,
       "reason": "The previous site held this template to 90. A long table on the page lowers what one extractor returns, and closing the gap means removing rows from the table.",
       "pageFloor": 74
@@ -369,41 +372,6 @@
       "fixtureOnly": true,
       "reason": "Readability returns the largest table on some fixture pages and leaves out the text around it. The real build keeps this field, so strict mode ignores this exception.",
       "maxPages": 21
-    },
-    {
-      "template": "hospital hub",
-      "field": "chart caption",
-      "extractor": "readability",
-      "reason": "Readability returns the largest table on the page and leaves out the headings, text and other rows around it. The page keeps every table row, so this stays until the tables or Readability's choice of block change.",
-      "maxPages": 12
-    },
-    {
-      "template": "hospital hub",
-      "field": "h1",
-      "extractor": "readability",
-      "reason": "Readability returns the largest table on the page and leaves out the headings, text and other rows around it. The page keeps every table row, so this stays until the tables or Readability's choice of block change.",
-      "maxPages": 12
-    },
-    {
-      "template": "hospital hub",
-      "field": "lede",
-      "extractor": "readability",
-      "reason": "Readability returns the largest table on the page and leaves out the headings, text and other rows around it. The page keeps every table row, so this stays until the tables or Readability's choice of block change.",
-      "maxPages": 12
-    },
-    {
-      "template": "hospital hub",
-      "field": "release date",
-      "extractor": "readability",
-      "reason": "Readability returns the largest table on the page and leaves out the headings, text and other rows around it. The page keeps every table row, so this stays until the tables or Readability's choice of block change.",
-      "maxPages": 12
-    },
-    {
-      "template": "hospital hub",
-      "field": "table row",
-      "extractor": "readability",
-      "reason": "Readability returns the largest table on the page and leaves out the headings, text and other rows around it. The page keeps every table row, so this stays until the tables or Readability's choice of block change.",
-      "maxPages": 12
     },
     {
       "template": "longest waits",

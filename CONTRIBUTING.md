@@ -52,7 +52,7 @@ npm run html -- site/dist    # the W3C Nu Html Checker over the built pages, aft
 npm run links -- site/dist   # internal links, assets and fragments on the built pages, after npm run build
 npm run addresses -- site/dist   # on a build of the pinned data: every published address is built or redirected; add --write to record it
 npm run weight -- site/dist  # page and script weight against scripts/page-weight-budget.json, after npm run build
-npm run extractability -- site/dist [--strict]  # Readability and trafilatura against the floors in scripts/extractability.json (up to 20 evenly spaced pages per template plus the first and last; --strict also fails a stale exception), after npm run build; needs uv and `uv sync` in pipeline/
+npm run extractability -- site/dist [--strict]  # Readability and trafilatura against the floors in scripts/extractability.json (up to 20 evenly spaced pages per template plus the first and last, and every hospital, urgency state and health service page against its page floor; --strict also fails a stale exception), after npm run build; needs uv and `uv sync` in pipeline/
 EXTRACT_TEST=1 npx vitest run scripts/extractability.test.ts  # proves the gate fails a page built to fail it
 HTML_TEST=1 npx vitest run scripts/html.test.ts   # proves the HTML gate fails a bad page; needs Java
 npm run worker:types:check   # fails when worker/worker-configuration.d.ts is stale

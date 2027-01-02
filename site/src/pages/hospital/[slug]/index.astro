@@ -128,7 +128,8 @@ const nearbyItems =
     }),
   ]}
 >
-  <div class:list={['o-columns', { 'o-columns--joined': tiles.length > 0 }]}>
+  {/* A section, because Readability can remove a <div> here and the lede with it. */}
+  <section class:list={['o-columns', { 'o-columns--joined': tiles.length > 0 }]}>
     <Breadcrumbs items={crumbs} />
     <h1>{hospital.name}</h1>
     <p>{fill(hospital.closed ? t.lede_closed : t.lede, { state })}</p>
@@ -154,9 +155,9 @@ const nearbyItems =
         items={nearbyItems}
       />
     )}
-  </div>
+  </section>
 
-  {/* Each section from here stands in <main>, so Readability keeps more than the longest table. */}
+  {/* Each section stands in <main> and long tables group their rows, so Readability keeps <main>. */}
   {tiles.length > 0 && (
     <section class="o-columns" aria-labelledby="urgency-heading">
       <h2 id="urgency-heading">{t.urgency_heading}</h2>
@@ -198,6 +199,7 @@ const nearbyItems =
         rowHeading={t.procedures_row_heading}
         columns={columns}
         rows={procedures.rows}
+        grouped
         {...(procedures.span ? { span: procedures.span } : {})}
       />
       <Summary paragraphs={procedureWords} />
@@ -216,6 +218,7 @@ const nearbyItems =
         rowHeading={t.specialties_row_heading}
         columns={columns}
         rows={specialties.rows}
+        grouped
         {...(specialties.span ? { span: specialties.span } : {})}
       />
       <Summary paragraphs={specialtyWords} />

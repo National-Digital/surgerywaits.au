@@ -120,3 +120,19 @@ export function sortRows(rows: readonly TableRow[], column: number, role: Role):
   const rest = rows.filter((row) => measured(row, column) === null).sort(byCode);
   return [...ranked.map((r) => r.row), ...rest];
 }
+
+// Runs of neighbouring rows that share a status, in the order given: earlier, published or not.
+export function statusRuns(rows: readonly TableRow[]): TableRow[][] {
+  const status = (row: TableRow): string =>
+    row.stale === true ? 'earlier' : (row.cells[0]?.figure.state ?? '');
+  const runs: TableRow[][] = [];
+  for (const row of rows) {
+    const run = runs.at(-1);
+    if (run?.[0] !== undefined && status(run[0]) === status(row)) {
+      run.push(row);
+    } else {
+      runs.push([row]);
+    }
+  }
+  return runs;
+}

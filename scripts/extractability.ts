@@ -1,9 +1,11 @@
 // Usage: node scripts/extractability.ts <dist> [--summary file] [--strict]
 // Runs trafilatura and Mozilla Readability over a sample of every template in a built site and holds
-// each template to its floors in extractability.json. A floor is raised only by a reviewed change.
+// each template to its floors in extractability.json, and every page of an everyPage template to its
+// page floor. A floor is raised only by a reviewed change.
 import { spawnSync } from 'node:child_process';
 import { appendFileSync, existsSync, readdirSync, readFileSync } from 'node:fs';
 import { relative, resolve } from 'node:path';
+import { setImmediate } from 'node:timers/promises';
 import {
   choosePages,
   judge,
@@ -90,11 +92,14 @@ if (run.status !== 0) {
 }
 const trafilatura = JSON.parse(run.stdout) as Record<string, string>;
 
-const results = chosen.map(({ path, template }) => {
+const results = [];
+for (const { path, template, floorOnly = false } of chosen) {
+  // A closed JSDOM window is freed only once the event loop turns, and every hospital page is many.
+  await setImmediate();
   const file = files.get(path) ?? '';
   const html = readFileSync(file, 'utf8');
   const article = readability(html);
-  return measurePage(
+  const result = measurePage(
     html,
     path,
     template,
@@ -104,7 +109,8 @@ const results = chosen.map(({ path, template }) => {
     },
     config,
   );
-});
+  results.push({ ...result, floorOnly });
+}
 const report = judge(results, config, strict);
 for (const path of unmatched(config, paths)) {
   report.failures.push(
