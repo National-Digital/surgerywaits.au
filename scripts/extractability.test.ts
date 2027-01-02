@@ -1,6 +1,8 @@
 import { spawnSync } from 'node:child_process';
 import type { SpawnSyncReturns } from 'node:child_process';
-import { resolve } from 'node:path';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
 import { JSDOM } from 'jsdom';
 import { describe, expect, it } from 'vitest';
 import {
@@ -236,6 +238,47 @@ describe('the extractability measure', () => {
     ]);
     expect(unmatched(config, paths)).toEqual(['/new/']);
   });
+
+  it('holds an unsampled page of an everyPage template to the page floor only', () => {
+    const every: Config = {
+      ...config,
+      templates: [
+        { name: 'pair', floor: 90, pageFloor: 80, path: '/hospital/*/*/', everyPage: true },
+      ],
+      requiredFields: { pair: ['h1'] },
+    };
+    const paths = ['b', 'c', 'd', 'e'].map((name) => `/hospital/a/${name}/`);
+    const chosen = choosePages(every, paths);
+    expect(chosen.filter((page) => page.floorOnly === true).map((page) => page.path)).toEqual([
+      '/hospital/a/c/',
+    ]);
+    const report = judge(
+      chosen.map((page) =>
+        result({
+          ...page,
+          ...(page.floorOnly === true
+            ? { kept: { trafilatura: 100, readability: 79 }, fields: [] }
+            : {}),
+        }),
+      ),
+      every,
+    );
+    expect(report.failures).toEqual([
+      '/hospital/a/c/: Readability 0.6.0 keeps 79.0% of <main> words, under the 80% page floor',
+    ]);
+    expect(report.rows[0]).toMatchObject({ pages: 3, measured: 4, rate: { readability: 100 } });
+  });
+
+  it('sets everyPage on the hospital, urgency state and health service pages', () => {
+    const real = JSON.parse(
+      readFileSync(resolve(import.meta.dirname, 'extractability.json'), 'utf8'),
+    ) as Config;
+    expect(real.templates.filter((t) => t.everyPage === true).map((t) => t.name)).toEqual([
+      'hospital hub',
+      'urgency state',
+      'health service',
+    ]);
+  });
 });
 
 // The end-to-end gate needs uv and the pipeline's locked environment, so only the jobs that sync it
@@ -291,6 +334,34 @@ describe.skipIf(process.env['EXTRACT_TEST'] !== '1')('the extractability gate', 
 
   it('fails a page whose main text is written by a script', () => {
     const r = check('fail-script-rendered');
+    expect(r.status).toBe(1);
+  });
+
+  it('fails a page under the page floor that the sample leaves out', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'extract-'));
+    const fixture = (name: string): string =>
+      readFileSync(resolve(import.meta.dirname, 'extract-fixtures', name, 'index.html'), 'utf8');
+    // With a sample of one, the first and last of the three are sampled and b is not.
+    for (const name of ['a', 'b', 'c']) {
+      mkdirSync(join(dir, 'site', name), { recursive: true });
+      writeFileSync(
+        join(dir, 'site', name, 'index.html'),
+        fixture(name === 'b' ? 'fail-aside' : 'clean'),
+      );
+    }
+    writeFileSync(
+      join(dir, 'config.json'),
+      JSON.stringify({
+        ...config,
+        samplePerTemplate: 1,
+        templates: [{ name: 'home', floor: 95, pageFloor: 90, path: '/*/', everyPage: true }],
+        requiredFields: {},
+      }),
+    );
+    const r = check(join(dir, 'site'), { EXTRACT_CONFIG: join(dir, 'config.json') });
+    rmSync(dir, { recursive: true });
+    expect(r.stdout).toContain('/b/: trafilatura 2.3.1 keeps');
+    expect(r.stdout).not.toContain('/a/:');
     expect(r.status).toBe(1);
   });
 

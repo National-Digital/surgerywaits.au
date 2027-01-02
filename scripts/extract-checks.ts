@@ -3,7 +3,7 @@ import { JSDOM, VirtualConsole } from 'jsdom';
 
 // The gate runs trafilatura 2.3.1 and Mozilla Readability 0.6.0 over built pages. A template's keep
 // rate is the share of the words in the runs of text in <main> that an extractor returns, summed
-// over the template's sampled pages. A run is one text node of at least minWords words, outside the
+// over the template's sampled pages. everyPage also holds the unsampled pages to pageFloor. A run is one text node of at least minWords words, outside the
 // chrome selectors. Each field a page renders (heading, lede, release date, table row, chart caption)
 // must also appear in the output of both extractors.
 
@@ -21,6 +21,8 @@ interface TemplateConfig {
   path: string;
   // The lowest score any one sampled page may reach, on either extractor.
   pageFloor: number;
+  // Holds every page to pageFloor; the template floor, fields and exceptions stay on the sample.
+  everyPage?: boolean;
   // A template whose pages are not built yet passes until they are, and is held to its floor after.
   // Under strict it must have pages, unless it is also pending.
   optional?: boolean;
@@ -167,6 +169,8 @@ export interface Extracted {
 export interface PageResult {
   path: string;
   template: string;
+  // An unsampled page of an everyPage template, held to the page floor only.
+  floorOnly?: boolean;
   words: number;
   kept: Record<Extractor, number>;
   fields: string[];
@@ -231,6 +235,8 @@ export const measurePage = (
 interface Row {
   name: string;
   pages: number;
+  // Pages held to the page floor: the sample, or every page of an everyPage template.
+  measured: number;
   floor: number;
   rate: Record<Extractor, number>;
   // The lowest single-page rate, for the owner's information; the floor applies to the template's rate.
@@ -251,7 +257,8 @@ export const judge = (results: PageResult[], config: Config, strict = false): Re
   const used = new Map<FieldException, Set<string>>();
   const exceptions = config.fieldExceptions.filter((x) => !(strict && x.fixtureOnly === true));
   for (const template of config.templates) {
-    const pages = results.filter((result) => result.template === template.name);
+    const measured = results.filter((result) => result.template === template.name);
+    const pages = measured.filter((result) => result.floorOnly !== true);
     if (pages.length === 0 && template.optional === true) {
       if (strict && template.pending !== true) {
         report.failures.push(`${template.name}: no pages built, and strict requires them`);
@@ -259,18 +266,17 @@ export const judge = (results: PageResult[], config: Config, strict = false): Re
       continue;
     }
     const words = pages.reduce((sum, page) => sum + page.words, 0);
-    const per = (e: Extractor): number[] =>
-      pages.map((page) => (page.words === 0 ? 0 : (100 * page.kept[e]) / page.words));
+    const score = (page: PageResult, e: Extractor): number =>
+      page.words === 0 ? 0 : (100 * page.kept[e]) / page.words;
     const rate = Object.fromEntries(
       EXTRACTORS.map((e) => [
         e,
         words === 0 ? 0 : (100 * pages.reduce((sum, page) => sum + page.kept[e], 0)) / words,
       ]),
     ) as Record<Extractor, number>;
-    const lowest = Object.fromEntries(EXTRACTORS.map((e) => [e, Math.min(...per(e))])) as Record<
-      Extractor,
-      number
-    >;
+    const lowest = Object.fromEntries(
+      EXTRACTORS.map((e) => [e, Math.min(...measured.map((page) => score(page, e)))]),
+    ) as Record<Extractor, number>;
     if (template.archiveFloor !== undefined && template.floor < template.archiveFloor) {
       if (template.reason === undefined) {
         report.failures.push(
@@ -285,6 +291,7 @@ export const judge = (results: PageResult[], config: Config, strict = false): Re
     report.rows.push({
       name: template.name,
       pages: pages.length,
+      measured: measured.length,
       floor: template.floor,
       rate,
       lowest,
@@ -299,17 +306,20 @@ export const judge = (results: PageResult[], config: Config, strict = false): Re
         );
       }
     }
-    for (const page of pages) {
+    for (const page of measured) {
       if (page.words === 0 && template.emptyOk !== true && words > 0) {
         report.failures.push(`${page.path}: no <main> text measured`);
       }
       for (const e of EXTRACTORS) {
-        const score = page.words === 0 ? 0 : (100 * page.kept[e]) / page.words;
-        if (page.words > 0 && score < template.pageFloor) {
+        const kept = score(page, e);
+        if (page.words > 0 && kept < template.pageFloor) {
           report.failures.push(
-            `${page.path}: ${LABEL[e]} keeps ${score.toFixed(1)}% of <main> words, under the ${String(template.pageFloor)}% page floor`,
+            `${page.path}: ${LABEL[e]} keeps ${kept.toFixed(1)}% of <main> words, under the ${String(template.pageFloor)}% page floor`,
           );
         }
+      }
+      if (page.floorOnly === true) {
+        continue;
       }
       for (const field of config.requiredFields[template.name] ?? []) {
         if (!page.fields.includes(field)) {
@@ -380,7 +390,7 @@ export const markdown = (report: Report): string => {
     '|---|---|---|---|---|---|',
     ...report.rows.map(
       (t) =>
-        `| ${t.name} | ${String(t.pages)} | ${pct(t.rate.trafilatura)} | ${pct(t.rate.readability)} | ${pct(Math.min(t.lowest.trafilatura, t.lowest.readability))} | ${String(t.floor)}% |`,
+        `| ${t.name} | ${String(t.pages)}${t.measured > t.pages ? ` (page floor on ${String(t.measured)})` : ''} | ${pct(t.rate.trafilatura)} | ${pct(t.rate.readability)} | ${pct(Math.min(t.lowest.trafilatura, t.lowest.readability))} | ${String(t.floor)}% |`,
     ),
     ...section('Failures', report.failures),
     ...section('Stale exceptions', report.stale),
@@ -400,10 +410,11 @@ export const unmatched = (config: Config, paths: string[]): string[] => {
 };
 
 // Up to samplePerTemplate pages evenly spaced over the sorted paths, plus the first and the last: the same every run.
+// An everyPage template also returns its other pages, marked floorOnly.
 export const choosePages = (
   config: Config,
   paths: string[],
-): { path: string; template: string }[] =>
+): { path: string; template: string; floorOnly?: boolean }[] =>
   config.templates.flatMap((template) => {
     const re = pattern(template.path);
     const matches = paths.filter((path) => re.test(path));
@@ -414,9 +425,16 @@ export const choosePages = (
     if (matches.length > 0) {
       at.add(0).add(matches.length - 1);
     }
-    return [...at]
+    const sampled = [...at]
       .sort((a, b) => a - b)
       .map((i) => ({ path: matches[i] ?? '', template: template.name }));
+    const rest =
+      template.everyPage === true
+        ? matches
+            .filter((_, i) => !at.has(i))
+            .map((path) => ({ path, template: template.name, floorOnly: true }))
+        : [];
+    return [...sampled, ...rest];
   });
 
 export interface Article {
