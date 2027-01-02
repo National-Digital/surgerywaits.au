@@ -119,6 +119,17 @@ describe('DataTable', () => {
     expect(groups(await render(DataTable, { ...props, rows: mixed }))).toEqual([4]);
   });
 
+  it('starts a new row group when a run reaches the group size', async () => {
+    const run = ['a', 'b', 'c', 'd', 'e'].map((code) => ({
+      code,
+      name: `${code} Hospital`,
+      cells: [{ figure: published(1) }, { figure: published(2) }],
+    }));
+    const html = await render(DataTable, { ...props, rows: run, grouped: true, groupSize: 2 });
+    const groups = [...html.matchAll(/<tbody[^>]*>(.*?)<\/tbody>/gs)];
+    expect(groups.map((m) => (m[1] ?? '').match(/<tr[\s>]/g)?.length)).toEqual([2, 2, 1]);
+  });
+
   it('fails when the current rows disagree on their period or a row is short', async () => {
     const other: TableRow = {
       code: 'o',

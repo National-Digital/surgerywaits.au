@@ -4,17 +4,12 @@
 // page floor. A floor is raised only by a reviewed change.
 import { spawnSync } from 'node:child_process';
 import { appendFileSync, existsSync, readdirSync, readFileSync } from 'node:fs';
+import { availableParallelism } from 'node:os';
 import { relative, resolve } from 'node:path';
-import { setImmediate } from 'node:timers/promises';
-import {
-  choosePages,
-  judge,
-  markdown,
-  measurePage,
-  readability,
-  unmatched,
-} from './extract-checks.ts';
-import type { Config } from './extract-checks.ts';
+import { Worker } from 'node:worker_threads';
+import { choosePages, judge, markdown, unmatched } from './extract-checks.ts';
+import type { Config, PageResult } from './extract-checks.ts';
+import type { Job } from './extract-worker.ts';
 
 const args = process.argv.slice(2);
 const summaryAt = args.indexOf('--summary');
@@ -92,25 +87,28 @@ if (run.status !== 0) {
 }
 const trafilatura = JSON.parse(run.stdout) as Record<string, string>;
 
-const results = [];
-for (const { path, template, floorOnly = false } of chosen) {
-  // A closed JSDOM window is freed only once the event loop turns, and every hospital page is many.
-  await setImmediate();
+const jobs: Job[] = chosen.map(({ path, template, floorOnly = false }) => {
   const file = files.get(path) ?? '';
-  const html = readFileSync(file, 'utf8');
-  const article = readability(html);
-  const result = measurePage(
-    html,
-    path,
-    template,
-    {
-      trafilatura: trafilatura[file] ?? '',
-      readability: article.text,
-    },
-    config,
-  );
-  results.push({ ...result, floorOnly });
-}
+  return { path, template, floorOnly, file, trafilatura: trafilatura[file] ?? '' };
+});
+// Four at most, because each worker holds its own DOM and the jobs share the machine.
+const workers = Math.min(4, availableParallelism(), jobs.length);
+const measure = (share: Job[]): Promise<PageResult[]> =>
+  new Promise((done, fail) => {
+    const worker = new Worker(new URL('./extract-worker.ts', import.meta.url), {
+      workerData: { jobs: share, config },
+    });
+    worker.once('message', done);
+    worker.once('error', fail);
+    worker.once('exit', (code) => {
+      fail(new Error(`a worker exited with code ${String(code)} before it answered`));
+    });
+  });
+// Each worker takes every nth page, and the results go back into the order the pages were chosen in.
+const shares = await Promise.all(
+  Array.from({ length: workers }, (_, n) => measure(jobs.filter((_job, i) => i % workers === n))),
+);
+const results = jobs.flatMap((_job, i) => shares[i % workers]?.[Math.floor(i / workers)] ?? []);
 const report = judge(results, config, strict);
 for (const path of unmatched(config, paths)) {
   report.failures.push(

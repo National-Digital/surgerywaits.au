@@ -121,14 +121,20 @@ export function sortRows(rows: readonly TableRow[], column: number, role: Role):
   return [...ranked.map((r) => r.row), ...rest];
 }
 
-// Runs of neighbouring rows that share a status, in the order given: earlier, published or not.
-export function statusRuns(rows: readonly TableRow[]): TableRow[][] {
+// Readability returns one long row group alone, without the heading or the rest of the page.
+export const SURGERY_GROUP_ROWS = 20;
+
+// Runs of neighbouring rows that share a status, in the order given, each at most `size` rows.
+export function statusRuns(
+  rows: readonly TableRow[],
+  size = Number.POSITIVE_INFINITY,
+): TableRow[][] {
   const status = (row: TableRow): string =>
     row.stale === true ? 'earlier' : (row.cells[0]?.figure.state ?? '');
   const runs: TableRow[][] = [];
   for (const row of rows) {
     const run = runs.at(-1);
-    if (run?.[0] !== undefined && status(run[0]) === status(row)) {
+    if (run?.[0] !== undefined && run.length < size && status(run[0]) === status(row)) {
       run.push(row);
     } else {
       runs.push([row]);

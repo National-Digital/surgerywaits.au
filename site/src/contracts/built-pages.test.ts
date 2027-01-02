@@ -61,6 +61,7 @@ import {
   storageUses,
 } from '../lib/privacy';
 import { fill } from '../lib/slots';
+import { SURGERY_GROUP_ROWS } from '../lib/table';
 import { elementsOf, plain, textsOf, withoutSiteScripts } from '../lib/test-render';
 import type { Found } from '../lib/test-render';
 
@@ -92,6 +93,8 @@ interface Basic {
 }
 interface Page extends Basic {
   hospitalTable: boolean;
+  // The rows in each row group of the hospitals table.
+  hospitalGroups: number[];
   entity: boolean;
   legal: boolean;
   replaced: string[];
@@ -157,12 +160,17 @@ function analyse(path: string, html: string, bytes: number, skipped: boolean): P
     (t) => t.tagName === 'nav' && t.attrs.some((a) => a.value === 'Breadcrumb'),
   );
   const own = pageStrings(root, true);
+  const attr = (t: (typeof tags)[number], name: string): string | undefined =>
+    t.attrs.find((a) => a.name === name)?.value;
+  const hospitals = tags.find((t) => attr(t, 'id') === 'hospitals-caption')?.parentNode;
+  const groups = (hospitals ? elements(hospitals) : []).filter((t) => t.tagName === 'tbody');
   return {
     path,
     bytes,
     skipped,
     anyNoindex: html.includes('noindex'),
     hospitalTable: html.includes('id="hospitals-caption"'),
+    hospitalGroups: groups.map((g) => elements(g).filter((t) => t.tagName === 'tr').length),
     entity: pageStrings(root).some((t) => entityPattern.test(t.replace(LEGAL_ENTITY, ''))),
     legal: pageStrings(root).some((t) => t.includes(LEGAL_ENTITY)),
     replaced: replacedTerms(distSlug(path), own, terms),
@@ -494,6 +502,14 @@ describe('Built surgery pages', () => {
     for (const p of surgeryPages()) {
       expect([p.path, p.canonical, p.description, p.h1]).toEqual([p.path, true, true, 1]);
     }
+  });
+
+  // Readability returns one long row group alone, without the heading or the rest of the page.
+  it('split a surgery hospitals table into short row groups', () => {
+    for (const p of surgeryPages()) {
+      expect(Math.max(0, ...p.hospitalGroups), p.path).toBeLessThanOrEqual(SURGERY_GROUP_ROWS);
+    }
+    expect(surgeryPages().some((p) => p.hospitalGroups.length > 1)).toBe(true);
   });
 
   it('state the private hospital exclusion on every page', () => {

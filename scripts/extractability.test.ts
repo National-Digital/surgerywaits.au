@@ -269,12 +269,14 @@ describe('the extractability measure', () => {
     expect(report.rows[0]).toMatchObject({ pages: 3, measured: 4, rate: { readability: 100 } });
   });
 
-  it('sets everyPage on the hospital, urgency state and health service pages', () => {
+  it('sets everyPage on the hospital, surgery, urgency state and health service pages', () => {
     const real = JSON.parse(
       readFileSync(resolve(import.meta.dirname, 'extractability.json'), 'utf8'),
     ) as Config;
     expect(real.templates.filter((t) => t.everyPage === true).map((t) => t.name)).toEqual([
       'hospital hub',
+      'surgery hub',
+      'surgery state',
       'urgency state',
       'health service',
     ]);
