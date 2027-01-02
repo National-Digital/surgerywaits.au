@@ -11,4 +11,9 @@
   .o-columns > .o-table-scroll {
     max-width: min(var(--data-column), 100%);
   }
+
+  /* The next block carries the column on, so this one adds no space below it. */
+  .o-columns--joined {
+    padding-block-end: 0;
+  }
 }

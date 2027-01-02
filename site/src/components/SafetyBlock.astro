@@ -31,6 +31,12 @@ const { full = false, id } = Astro.props;
       color: var(--foot-safety);
     }
 
+    /* As a child of <main> the card places itself in the text column. */
+    :global(.o-wrap) > .c-safety {
+      max-width: var(--measure);
+      margin-inline: max(var(--space-5), (100% - var(--measure)) / 2) var(--space-5);
+    }
+
     .c-safety__heading {
       margin-block: 0 var(--space-2);
       color: var(--foot-strong);
