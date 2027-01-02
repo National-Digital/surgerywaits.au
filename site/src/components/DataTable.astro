@@ -2,7 +2,7 @@
 import { label, nationalRank } from '../lib/content';
 import { formatFigureParts, formatStamp, isPublished } from '../lib/format';
 import type { Role } from '../lib/format';
-import { assertTable, pairCells, tableIds } from '../lib/table';
+import { assertTable, pairCells, statusRuns, tableIds } from '../lib/table';
 import type { Span, TableRow } from '../lib/table';
 
 interface Props {
@@ -13,12 +13,15 @@ interface Props {
   rows: TableRow[];
   // A table that spans periods states its own range, since its rows cannot share one period.
   span?: Span;
+  // One row group for each run of rows that share a status.
+  grouped?: boolean;
 }
 
-const { id, caption, rowHeading, columns, rows, span } = Astro.props;
+const { id, caption, rowHeading, columns, rows, span, grouped = false } = Astro.props;
 const ids = tableIds(id);
 // A table with no period or release, with current rows that disagree, or with a rank on a stale or withheld cell throws here.
 const stamp = assertTable(columns, rows, span);
+const groups = grouped ? statusRuns(rows) : [rows];
 ---
 
 <p class="c-table__hint" id={ids.hint}>
@@ -43,42 +46,45 @@ const stamp = assertTable(columns, rows, span);
         ))}
       </tr>
     </thead>
-    <tbody>
-      {rows.map((row) => (
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-return -- the Astro parser types JSX as error
-        <tr class:list={{ 'c-table__row--earlier': row.stale === true }}>
-          <th scope="row">
-            {row.href !== undefined ? <a href={row.href}>{row.name}</a> : row.name}
-            {row.stale === true && (
-              <small class="c-table__marker">{label('table_earlier_marker')}</small>
-            )}
-          </th>
-          {pairCells(columns, row).map(({ role, cell }) => {
-            const parts = formatFigureParts(role, cell.figure);
-            // eslint-disable-next-line @typescript-eslint/no-unsafe-return -- the Astro parser types JSX as error
-            return (
-              <td class:list={{ 'is-not-published': !isPublished(cell.figure) }}>
-                {parts.amount}
-                {parts.unit !== null && (
-                  <>
-                    {' '}
-                    <span>{parts.unit}</span>
-                  </>
-                )}
-                {row.stale === true && (
-                  <small class="c-table__period">{formatStamp(cell.figure)}</small>
-                )}
-                {cell.rank && (
-                  <small class="c-table__rank">
-                    {label('rank_caption')} {nationalRank(cell.rank)}
-                  </small>
-                )}
-              </td>
-            );
-          })}
-        </tr>
-      ))}
-    </tbody>
+    {groups.map((group) => (
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-return -- the Astro parser types JSX as error
+      <tbody>
+        {group.map((row) => (
+          // eslint-disable-next-line @typescript-eslint/no-unsafe-return -- the Astro parser types JSX as error
+          <tr class:list={{ 'c-table__row--earlier': row.stale === true }}>
+            <th scope="row">
+              {row.href !== undefined ? <a href={row.href}>{row.name}</a> : row.name}
+              {row.stale === true && (
+                <small class="c-table__marker">{label('table_earlier_marker')}</small>
+              )}
+            </th>
+            {pairCells(columns, row).map(({ role, cell }) => {
+              const parts = formatFigureParts(role, cell.figure);
+              // eslint-disable-next-line @typescript-eslint/no-unsafe-return -- the Astro parser types JSX as error
+              return (
+                <td class:list={{ 'is-not-published': !isPublished(cell.figure) }}>
+                  {parts.amount}
+                  {parts.unit !== null && (
+                    <>
+                      {' '}
+                      <span>{parts.unit}</span>
+                    </>
+                  )}
+                  {row.stale === true && (
+                    <small class="c-table__period">{formatStamp(cell.figure)}</small>
+                  )}
+                  {cell.rank && (
+                    <small class="c-table__rank">
+                      {label('rank_caption')} {nationalRank(cell.rank)}
+                    </small>
+                  )}
+                </td>
+              );
+            })}
+          </tr>
+        ))}
+      </tbody>
+    ))}
   </table>
 </div>
 
@@ -147,7 +153,7 @@ const stamp = assertTable(columns, rows, span);
       line-height: var(--target);
     }
 
-    .c-table tbody tr:last-child > * {
+    .c-table tbody:last-child tr:last-child > * {
       border-block-end: 0;
     }
 

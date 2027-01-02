@@ -374,41 +374,6 @@
       "maxPages": 21
     },
     {
-      "template": "hospital hub",
-      "field": "chart caption",
-      "extractor": "readability",
-      "reason": "Readability returns the largest table on the page and leaves out the headings, text and other rows around it. The page keeps every table row, so this stays until the tables or Readability's choice of block change.",
-      "maxPages": 12
-    },
-    {
-      "template": "hospital hub",
-      "field": "h1",
-      "extractor": "readability",
-      "reason": "Readability returns the largest table on the page and leaves out the headings, text and other rows around it. The page keeps every table row, so this stays until the tables or Readability's choice of block change.",
-      "maxPages": 12
-    },
-    {
-      "template": "hospital hub",
-      "field": "lede",
-      "extractor": "readability",
-      "reason": "Readability returns the largest table on the page and leaves out the headings, text and other rows around it. The page keeps every table row, so this stays until the tables or Readability's choice of block change.",
-      "maxPages": 12
-    },
-    {
-      "template": "hospital hub",
-      "field": "release date",
-      "extractor": "readability",
-      "reason": "Readability returns the largest table on the page and leaves out the headings, text and other rows around it. The page keeps every table row, so this stays until the tables or Readability's choice of block change.",
-      "maxPages": 12
-    },
-    {
-      "template": "hospital hub",
-      "field": "table row",
-      "extractor": "readability",
-      "reason": "Readability returns the largest table on the page and leaves out the headings, text and other rows around it. The page keeps every table row, so this stays until the tables or Readability's choice of block change.",
-      "maxPages": 12
-    },
-    {
       "template": "longest waits",
       "field": "release date",
       "extractor": "trafilatura",

@@ -97,6 +97,28 @@ describe('DataTable', () => {
     expect(text(html)).toContain('This table scrolls sideways on a narrow screen.');
   });
 
+  it('groups neighbouring rows of one status when asked, in the order given', async () => {
+    const more: TableRow = {
+      code: 'd',
+      name: 'Delta Hospital',
+      cells: [{ figure: published(9) }, { figure: published(5) }],
+    };
+    const mixed = [more, ...rows];
+    const groups = (html: string): number[] =>
+      [...html.matchAll(/<tbody[^>]*>(.*?)<\/tbody>/gs)].map(
+        (m) => (m[1] ?? '').match(/<tr[\s>]/g)?.length ?? 0,
+      );
+    const grouped = await render(DataTable, { ...props, rows: mixed, grouped: true });
+    expect(groups(grouped)).toEqual([2, 1, 1]);
+    expect(textsOf(grouped, 'th').slice(-4)).toEqual([
+      'Delta Hospital',
+      'Alpha Hospital',
+      'Beta Hospital',
+      'Gamma Hospital Earlier period',
+    ]);
+    expect(groups(await render(DataTable, { ...props, rows: mixed }))).toEqual([4]);
+  });
+
   it('fails when the current rows disagree on their period or a row is short', async () => {
     const other: TableRow = {
       code: 'o',
