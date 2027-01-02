@@ -17,6 +17,7 @@ import { formatCount, formatDate } from '../lib/format';
 import { fileDataset } from '../lib/json-ld';
 import { TABLE_ROLES } from '../lib/hospital-page';
 import { fill } from '../lib/slots';
+import { SURGERY_GROUP_ROWS } from '../lib/table';
 import {
   NATIONAL,
   SURGERY_PATH,
@@ -156,6 +157,8 @@ const crumbs = [
     {table !== null ? (
       <DataTable
         id="hospitals"
+        grouped
+        groupSize={SURGERY_GROUP_ROWS}
         caption={fill(t.hospitals_caption, { surgery: ref.name })}
         rowHeading={t.hospitals_row_heading}
         columns={columns}

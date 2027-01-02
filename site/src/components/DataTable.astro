@@ -15,13 +15,15 @@ interface Props {
   span?: Span;
   // One row group for each run of rows that share a status.
   grouped?: boolean;
+  // The most rows a group holds.
+  groupSize?: number;
 }
 
-const { id, caption, rowHeading, columns, rows, span, grouped = false } = Astro.props;
+const { id, caption, rowHeading, columns, rows, span, grouped = false, groupSize } = Astro.props;
 const ids = tableIds(id);
 // A table with no period or release, with current rows that disagree, or with a rank on a stale or withheld cell throws here.
 const stamp = assertTable(columns, rows, span);
-const groups = grouped ? statusRuns(rows) : [rows];
+const groups = grouped ? statusRuns(rows, groupSize) : [rows];
 ---
 
 <p class="c-table__hint" id={ids.hint}>

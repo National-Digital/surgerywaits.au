@@ -16,6 +16,7 @@ import type { Kind } from '../lib/dist';
 import { formatCount } from '../lib/format';
 import { TABLE_ROLES } from '../lib/hospital-page';
 import { fill } from '../lib/slots';
+import { SURGERY_GROUP_ROWS } from '../lib/table';
 import {
   NATIONAL,
   SURGERY_PATH,
@@ -127,6 +128,8 @@ const crumbs = [
     {table !== null && (
       <DataTable
         id="hospitals"
+        grouped
+        groupSize={SURGERY_GROUP_ROWS}
         caption={fill(t.state_hospitals_caption, { surgery: ref.name, state: stateName })}
         rowHeading={t.hospitals_row_heading}
         columns={columns}
