@@ -7,12 +7,14 @@ interface Props {
   heading: string;
   intro: string;
   items: { name: string; href: string | undefined; distance: string; figure?: FigureData }[];
+  // Set where the section is a child of <main> and lays out its own column.
+  inMain?: boolean;
 }
 
-const { id, heading, intro, items } = Astro.props;
+const { id, heading, intro, items, inMain = false } = Astro.props;
 ---
 
-<section aria-labelledby={id}>
+<section class:list={{ 'o-columns o-columns--joined': inMain }} aria-labelledby={id}>
   <h2 id={id}>{heading}</h2>
   <p>{intro}</p>
   <ol class="c-nearby">

@@ -4,6 +4,7 @@ import { parse, parseFragment } from 'parse5';
 import type { DefaultTreeAdapterTypes } from 'parse5';
 import { beforeAll, describe, expect, it } from 'vitest';
 
+import { readability } from '../../../scripts/extract-checks.ts';
 import {
   distSlug,
   entityPattern,
@@ -388,6 +389,12 @@ describe('Built hospital pages', () => {
         .map(({ path }) => path)
         .sort(),
     ).toEqual(index.map(({ slug }) => `hospital/${slug}/index.html`).sort());
+  });
+
+  // A long procedure table outweighs the rest of the page when the sections share one wrapper.
+  it('let Readability keep the heading of a hospital with long tables', () => {
+    const html = read('hospital/northeast-health-wangaratta/index.html');
+    expect(readability(html).text).toContain(template.urgency_intro);
   });
 
   it('carry a canonical address, a description and one h1', () => {

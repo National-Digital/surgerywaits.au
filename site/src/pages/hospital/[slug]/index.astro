@@ -128,7 +128,7 @@ const nearbyItems =
     }),
   ]}
 >
-  <div class="o-columns">
+  <div class:list={['o-columns', { 'o-columns--joined': tiles.length > 0 }]}>
     <Breadcrumbs items={crumbs} />
     <h1>{hospital.name}</h1>
     <p>{fill(hospital.closed ? t.lede_closed : t.lede, { state })}</p>
@@ -154,36 +154,37 @@ const nearbyItems =
         items={nearbyItems}
       />
     )}
-
-    {tiles.length > 0 && (
-      <section aria-labelledby="urgency-heading">
-        <h2 id="urgency-heading">{t.urgency_heading}</h2>
-        <p>{t.urgency_intro}</p>
-        <p>{t.urgency_note}</p>
-        <p>{t.ranking}</p>
-        {urgencyWords.map((paragraph) => (
-          // eslint-disable-next-line @typescript-eslint/no-unsafe-return -- the Astro parser types JSX as error
-          <p>{paragraph}</p>
-        ))}
-        <StatTiles>
-          {tiles.map((tile) => (
-            // eslint-disable-next-line @typescript-eslint/no-unsafe-return -- the Astro parser types JSX as error
-            <StatTile
-              heading={fill(t.tile_heading, {
-                measure: roleLabel[tile.measure],
-                category: tile.category,
-              })}
-              role={tile.measure}
-              figure={tile.figure}
-              stale={tile.stale}
-              {...(tile.rank ? { rank: tile.rank } : {})}
-              change={tile.change}
-            />
-          ))}
-        </StatTiles>
-      </section>
-    )}
   </div>
+
+  {/* Each section from here stands in <main>, so Readability keeps more than the longest table. */}
+  {tiles.length > 0 && (
+    <section class="o-columns" aria-labelledby="urgency-heading">
+      <h2 id="urgency-heading">{t.urgency_heading}</h2>
+      <p>{t.urgency_intro}</p>
+      <p>{t.urgency_note}</p>
+      <p>{t.ranking}</p>
+      {urgencyWords.map((paragraph) => (
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-return -- the Astro parser types JSX as error
+        <p>{paragraph}</p>
+      ))}
+      <StatTiles>
+        {tiles.map((tile) => (
+          // eslint-disable-next-line @typescript-eslint/no-unsafe-return -- the Astro parser types JSX as error
+          <StatTile
+            heading={fill(t.tile_heading, {
+              measure: roleLabel[tile.measure],
+              category: tile.category,
+            })}
+            role={tile.measure}
+            figure={tile.figure}
+            stale={tile.stale}
+            {...(tile.rank ? { rank: tile.rank } : {})}
+            change={tile.change}
+          />
+        ))}
+      </StatTiles>
+    </section>
+  )}
 
   {procedures !== null && (
     <section aria-labelledby="procedures-heading">
@@ -221,60 +222,59 @@ const nearbyItems =
     </section>
   )}
 
-  <div class="o-columns">
-    {charts.length > 0 && (
-      <section aria-labelledby="trends-heading">
-        <h2 id="trends-heading">{t.trends_heading}</h2>
-        <p>{t.trends_intro}</p>
-        {charts.map((chart) => (
-          // eslint-disable-next-line @typescript-eslint/no-unsafe-return -- the Astro parser types JSX as error
-          <TrendChart
-            id={chart.id}
-            name={chartText[chart.role].name}
-            caption={chartText[chart.role].caption}
-            role={chart.role}
-            series={chart.series}
-          />
-        ))}
-      </section>
-    )}
-
-    {quarter !== undefined && (
-      <section aria-labelledby="qld-heading">
-        <h2 id="qld-heading">{t.qld_heading}</h2>
-        <p>{fill(t.qld_intro, { hospital: hospital.name })}</p>
-        <h3>{fill(t.qld_quarter, { quarter: formatQuarter(quarter.period_end) })}</h3>
-        <QueenslandTiles
-          tiles={queenslandTiles(quarter, {
-            treated: label('qld_treated'),
-            timely: label('qld_percent_treated_in_time'),
-            change: label('qld_percent_change_treated_on_prior_year'),
-          })}
+  {charts.length > 0 && (
+    <section class="o-columns o-columns--joined" aria-labelledby="trends-heading">
+      <h2 id="trends-heading">{t.trends_heading}</h2>
+      <p>{t.trends_intro}</p>
+      {charts.map((chart) => (
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-return -- the Astro parser types JSX as error
+        <TrendChart
+          id={chart.id}
+          name={chartText[chart.role].name}
+          caption={chartText[chart.role].caption}
+          role={chart.role}
+          series={chart.series}
         />
-      </section>
-    )}
-
-    {!hospital.closed && nearbyItems.length > 0 && (
-      <NearbyHospitals
-        id="nearby-heading"
-        heading={t.nearby_heading}
-        intro={fill(t.nearby_intro, { hospital: hospital.name })}
-        items={nearbyItems}
-      />
-    )}
-    {nearbyItems.length === 0 && (
-      <section aria-labelledby="nearby-heading">
-        <h2 id="nearby-heading">{hospital.closed ? t.nearby_heading_closed : t.nearby_heading}</h2>
-        <p>{fill(t.nearby_none, { hospital: hospital.name })}</p>
-      </section>
-    )}
-
-    <section aria-labelledby="exclusion-heading">
-      <h2 id="exclusion-heading">{t.exclusion_heading}</h2>
-      <p>{t.exclusion}</p>
+      ))}
     </section>
+  )}
 
-    <SafetyBlock id="hospital-safety-heading" />
-    <DataPassport sources={sourcesOf(data)} />
-  </div>
+  {quarter !== undefined && (
+    <section class="o-columns o-columns--joined" aria-labelledby="qld-heading">
+      <h2 id="qld-heading">{t.qld_heading}</h2>
+      <p>{fill(t.qld_intro, { hospital: hospital.name })}</p>
+      <h3>{fill(t.qld_quarter, { quarter: formatQuarter(quarter.period_end) })}</h3>
+      <QueenslandTiles
+        tiles={queenslandTiles(quarter, {
+          treated: label('qld_treated'),
+          timely: label('qld_percent_treated_in_time'),
+          change: label('qld_percent_change_treated_on_prior_year'),
+        })}
+      />
+    </section>
+  )}
+
+  {!hospital.closed && nearbyItems.length > 0 && (
+    <NearbyHospitals
+      inMain
+      id="nearby-heading"
+      heading={t.nearby_heading}
+      intro={fill(t.nearby_intro, { hospital: hospital.name })}
+      items={nearbyItems}
+    />
+  )}
+  {nearbyItems.length === 0 && (
+    <section class="o-columns o-columns--joined" aria-labelledby="nearby-heading">
+      <h2 id="nearby-heading">{hospital.closed ? t.nearby_heading_closed : t.nearby_heading}</h2>
+      <p>{fill(t.nearby_none, { hospital: hospital.name })}</p>
+    </section>
+  )}
+
+  <section class="o-columns o-columns--joined" aria-labelledby="exclusion-heading">
+    <h2 id="exclusion-heading">{t.exclusion_heading}</h2>
+    <p>{t.exclusion}</p>
+  </section>
+
+  <SafetyBlock id="hospital-safety-heading" />
+  <DataPassport sources={sourcesOf(data)} />
 </Base>
